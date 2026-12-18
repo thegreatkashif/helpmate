@@ -21,7 +21,19 @@ class ModelStore {
   final Directory directory;
   static const reserve = 256 * 1024 * 1024;
   static final _filename = RegExp(r'^([a-f0-9]{64})\.gguf$');
-  bool _busy = false;
+  // Separate screens can open the same slot in this isolate. Keep it reserved
+  // until the operation and any partial-file cleanup have both finished.
+  static final _busy = <Uri>{};
+
+  Future<T> _exclusive<T>(Future<T> Function() action) async {
+    final slot = directory.absolute.uri.normalizePath();
+    if (!_busy.add(slot)) throw InstallIssue.busy;
+    try {
+      return await action();
+    } finally {
+      _busy.remove(slot);
+    }
+  }
 
   Future<InstalledModel?> current() async {
     await directory.create(recursive: true);
@@ -34,10 +46,10 @@ class ModelStore {
     return null;
   }
 
-  Future<void> remove(InstalledModel model) async {
-    if (_busy || await current() != model) throw InstallIssue.busy;
+  Future<void> remove(InstalledModel model) => _exclusive(() async {
+    if (await current() != model) throw InstallIssue.busy;
     await File('${directory.path}/${model.digest}.gguf').delete();
-  }
+  });
 
   Future<InstalledModel> install({
     required String name,
@@ -47,9 +59,8 @@ class ModelStore {
     required void Function(double) progress,
     required bool Function() cancelled,
     String expectedHash = '',
-  }) async {
-    if (_busy) throw InstallIssue.busy;
-    _busy = true;
+  }) => _exclusive(() async {
+    if (cancelled()) throw InstallIssue.cancelled;
     final temp = File('${directory.path}/import.part');
     try {
       if (await current() != null) throw InstallIssue.busy;
@@ -64,6 +75,7 @@ class ModelStore {
       final file = await temp.open(mode: FileMode.write);
       var total = 0;
       try {
+        if (cancelled()) throw InstallIssue.cancelled;
         await for (final block in bytes) {
           if (cancelled()) throw InstallIssue.cancelled;
           total += block.length;
@@ -90,10 +102,9 @@ class ModelStore {
       await temp.rename('${directory.path}/${output.value}.gguf');
       return (digest: output.value, size: size);
     } finally {
-      _busy = false;
       if (await temp.exists()) await temp.delete();
     }
-  }
+  });
 
   // Basic GGUF envelope checks only. No parsing or execution of tensor data.
   void _checkHeader(Uint8List data, int size) {
