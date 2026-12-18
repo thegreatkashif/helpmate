@@ -4,6 +4,8 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
 ### Added
 - English and Hindi Plans preview with local pricing estimates, feature access checks and informational upgrade messages for paid features only.
 
