@@ -34,6 +34,7 @@ void main() {
       await tester.pumpAndSettle();
       final t = AppLocalizations.of(tester.element(find.byType(ModelPage)))!;
       Future<void> tap(String text) async {
+        await tester.ensureVisible(find.text(text).last);
         await tester.tap(find.text(text).last);
         await tester.pumpAndSettle();
       }
@@ -45,6 +46,10 @@ void main() {
       await tap(t.removeCopy);
       expect(db.installed, isNull);
       expect(find.text(t.emptyModel), findsOneWidget);
+      await tap(t.downloadModel);
+      expect(find.text(t.downloadPrompt), findsOneWidget);
+      await tap(t.cancel);
+      expect(db.installed, isNull);
       await tester.enterText(find.byType(TextField), 'bad');
       await tap(t.chooseFile);
       expect(find.text(t.hashHint), findsNWidgets(2));

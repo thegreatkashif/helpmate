@@ -31,7 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fit(Object size) {
-    return 'Based on memory and free space, try $size (quantized). This is an estimate. Nothing has been downloaded.';
+    return 'Based on memory and free space, try $size (quantized). This is an estimate.';
   }
 
   @override
@@ -68,7 +68,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get models => 'Local model';
 
   @override
-  String get importHint => 'Import one GGUF v2 or v3 file from a trusted source. Helpmate stores a private copy. Running models is coming later.';
+  String get importHint => 'Install one local model. AI features are coming later.';
 
   @override
   String get chooseFile => 'Choose GGUF file';
@@ -95,7 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removeCopy => 'Remove copy';
 
   @override
-  String get removePrompt => 'Delete the installed copy? Your original file will stay where it is.';
+  String get removePrompt => 'Remove this model from Helpmate? Any original file stays in place.';
 
   @override
   String get cancel => 'Cancel';
@@ -108,4 +108,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get downloadModel => 'Download SmolLM2 · 105.5 MB';
+
+  @override
+  String get downloadAction => 'Download and install';
+
+  @override
+  String get downloadPrompt => 'Download SmolLM2 135M Instruct (Q4_K_M) from Hugging Face? This uses 105.5 MB of data. Helpmate checks the SHA-256 before saving the model.';
+
+  @override
+  String get offlineFile => 'Or import a trusted GGUF v2 or v3 file offline';
+
+  @override
+  String get downloadError => 'Download failed. Check your connection and retry.';
 }

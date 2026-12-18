@@ -7,6 +7,7 @@ import 'device.dart';
 import 'l10n/app_localizations.dart';
 import 'model_source.dart';
 import 'model_store.dart';
+import 'starter_model.dart';
 
 class ModelPage extends StatefulWidget {
   const ModelPage({super.key, this.store});
@@ -18,6 +19,7 @@ class ModelPage extends StatefulWidget {
 class _ModelPageState extends State<ModelPage> {
   final hash = TextEditingController();
   ModelStore? store;
+  StarterModel? transfer;
   InstalledModel? model;
   bool busy = true, cancelled = false;
   double? progress;
@@ -31,6 +33,7 @@ class _ModelPageState extends State<ModelPage> {
   @override
   void dispose() {
     cancelled = true;
+    transfer?.cancel();
     hash.dispose();
     super.dispose();
   }
@@ -52,21 +55,22 @@ class _ModelPageState extends State<ModelPage> {
     if (mounted) setState(() => busy = false);
   }
 
-  Future<void> _change(AppLocalizations t) async {
+  Future<void> _change(AppLocalizations t, {bool download = false}) async {
     final current = model;
-    final expected = hash.text.trim();
+    final expected = download ? StarterModel.digest : hash.text.trim();
     if (current == null &&
         expected.isNotEmpty &&
         !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(expected)) {
       setState(() => error = t.hashHint);
       return;
     }
-    if (current != null) {
+    if (current != null || download) {
+      final action = download ? t.downloadAction : t.removeCopy;
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text(t.removeCopy),
-          content: Text(t.removePrompt),
+          title: Text(action),
+          content: Text(download ? t.downloadPrompt : t.removePrompt),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -74,7 +78,7 @@ class _ModelPageState extends State<ModelPage> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: Text(t.removeCopy),
+              child: Text(action),
             ),
           ],
         ),
@@ -85,14 +89,21 @@ class _ModelPageState extends State<ModelPage> {
       busy = true;
       cancelled = false;
       error = null;
-      progress = null;
+      progress = download ? 0 : null;
     });
     try {
       if (current != null) {
         await store!.remove(current);
         model = null;
       } else {
-        final source = await pickModel();
+        if (download) transfer = StarterModel();
+        final ModelSource? source = download
+            ? (
+                name: StarterModel.name,
+                size: StarterModel.size,
+                bytes: transfer!.download(),
+              )
+            : await pickModel();
         if (source == null) return;
         try {
           final device = await readDevice();
@@ -114,7 +125,7 @@ class _ModelPageState extends State<ModelPage> {
           );
           if (mounted) hash.clear();
         } finally {
-          await closeSource();
+          if (!download) await closeSource();
         }
       }
     } on InstallIssue catch (e) {
@@ -126,8 +137,10 @@ class _ModelPageState extends State<ModelPage> {
         InstallIssue.busy => t.fileError,
       };
     } on Exception {
-      error = t.fileError;
+      error = download ? t.downloadError : t.fileError;
     } finally {
+      transfer = null;
+      if (cancelled) error = null;
       if (mounted) setState(() => busy = false);
     }
   }
@@ -162,7 +175,10 @@ class _ModelPageState extends State<ModelPage> {
                         OutlinedButton(
                           onPressed: cancelled
                               ? null
-                              : () => setState(() => cancelled = true),
+                              : () {
+                                  transfer?.cancel();
+                                  setState(() => cancelled = true);
+                                },
                           child: Text(t.cancel),
                         ),
                       ],
@@ -177,6 +193,8 @@ class _ModelPageState extends State<ModelPage> {
                       ),
                     ] else ...[
                       if (model case final m?) ...[
+                        if (m.digest == StarterModel.digest)
+                          const Text('SmolLM2 135M Instruct · Q4_K_M'),
                         Text(
                           '${t.installed} • ${(m.size / 1e6).toStringAsFixed(2)} MB',
                           style: Theme.of(context).textTheme.titleLarge,
@@ -184,6 +202,13 @@ class _ModelPageState extends State<ModelPage> {
                         SelectableText('SHA-256\n${m.digest}'),
                       ] else ...[
                         Text(t.emptyModel),
+                        FilledButton.icon(
+                          onPressed: () => _change(t, download: true),
+                          icon: const Icon(Icons.download),
+                          label: Text(t.downloadModel),
+                        ),
+                        const Divider(),
+                        Text(t.offlineFile),
                         TextField(
                           controller: hash,
                           autocorrect: false,

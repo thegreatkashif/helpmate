@@ -31,7 +31,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String fit(Object size) {
-    return 'मेमोरी और खाली जगह के अनुसार $size (क्वांटाइज़्ड) आज़माएँ। यह एक अनुमान है। कुछ डाउनलोड नहीं हुआ है।';
+    return 'मेमोरी और खाली जगह के अनुसार $size (क्वांटाइज़्ड) आज़माएँ। यह एक अनुमान है।';
   }
 
   @override
@@ -68,7 +68,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get models => 'स्थानीय मॉडल';
 
   @override
-  String get importHint => 'भरोसेमंद स्रोत की एक GGUF v2 या v3 फ़ाइल चुनें। Helpmate इसकी निजी कॉपी रखेगा। मॉडल चलाने की सुविधा बाद में आएगी।';
+  String get importHint => 'एक मॉडल डिवाइस पर इंस्टॉल करें। एआई सुविधाएँ बाद में आएँगी।';
 
   @override
   String get chooseFile => 'GGUF फ़ाइल चुनें';
@@ -95,7 +95,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get removeCopy => 'कॉपी हटाएँ';
 
   @override
-  String get removePrompt => 'इंस्टॉल की गई कॉपी हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
+  String get removePrompt => 'Helpmate से मॉडल हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
 
   @override
   String get cancel => 'रद्द करें';
@@ -108,4 +108,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get retry => 'फिर कोशिश करें';
+
+  @override
+  String get downloadModel => 'SmolLM2 डाउनलोड करें · 105.5 MB';
+
+  @override
+  String get downloadAction => 'डाउनलोड और इंस्टॉल करें';
+
+  @override
+  String get downloadPrompt => 'Hugging Face से SmolLM2 135M Instruct (Q4_K_M) डाउनलोड करें? इसमें 105.5 MB डेटा लगेगा। Helpmate मॉडल सहेजने से पहले SHA-256 जाँचेगा।';
+
+  @override
+  String get offlineFile => 'या भरोसेमंद GGUF v2 या v3 फ़ाइल ऑफ़लाइन चुनें';
+
+  @override
+  String get downloadError => 'डाउनलोड विफल रहा। इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।';
 }

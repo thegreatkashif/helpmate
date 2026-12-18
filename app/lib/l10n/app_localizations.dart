@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @fit.
   ///
   /// In en, this message translates to:
-  /// **'Based on memory and free space, try {size} (quantized). This is an estimate. Nothing has been downloaded.'**
+  /// **'Based on memory and free space, try {size} (quantized). This is an estimate.'**
   String fit(Object size);
 
   /// No description provided for @memory.
@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:
-  /// **'Import one GGUF v2 or v3 file from a trusted source. Helpmate stores a private copy. Running models is coming later.'**
+  /// **'Install one local model. AI features are coming later.'**
   String get importHint;
 
   /// No description provided for @chooseFile.
@@ -263,7 +263,7 @@ abstract class AppLocalizations {
   /// No description provided for @removePrompt.
   ///
   /// In en, this message translates to:
-  /// **'Delete the installed copy? Your original file will stay where it is.'**
+  /// **'Remove this model from Helpmate? Any original file stays in place.'**
   String get removePrompt;
 
   /// No description provided for @cancel.
@@ -289,6 +289,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @downloadModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download SmolLM2 · 105.5 MB'**
+  String get downloadModel;
+
+  /// No description provided for @downloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and install'**
+  String get downloadAction;
+
+  /// No description provided for @downloadPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Download SmolLM2 135M Instruct (Q4_K_M) from Hugging Face? This uses 105.5 MB of data. Helpmate checks the SHA-256 before saving the model.'**
+  String get downloadPrompt;
+
+  /// No description provided for @offlineFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Or import a trusted GGUF v2 or v3 file offline'**
+  String get offlineFile;
+
+  /// No description provided for @downloadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check your connection and retry.'**
+  String get downloadError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
