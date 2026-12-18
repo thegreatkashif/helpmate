@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @fit.
   ///
   /// In en, this message translates to:
-  /// **'Based on memory and free space, try {size} (quantized). This is an estimate. Nothing has been downloaded.'**
+  /// **'Based on memory and free space, try {size} (quantized). This is an estimate.'**
   String fit(Object size);
 
   /// No description provided for @memory.
@@ -199,6 +199,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Works offline'**
   String get private;
+
+  /// No description provided for @models.
+  ///
+  /// In en, this message translates to:
+  /// **'Local model'**
+  String get models;
+
+  /// No description provided for @importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Install one local model. AI features are coming later.'**
+  String get importHint;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose GGUF file'**
+  String get chooseFile;
+
+  /// No description provided for @hashLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Publisher SHA-256 (optional)'**
+  String get hashLabel;
+
+  /// No description provided for @hashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the 64-character checksum from the publisher.'**
+  String get hashHint;
+
+  /// No description provided for @badFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is incomplete or has an unsupported GGUF header.'**
+  String get badFile;
+
+  /// No description provided for @lowSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space for the file plus 256 MiB, then try again.'**
+  String get lowSpace;
+
+  /// No description provided for @mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Checksum mismatch. Check the original file and publisher hash.'**
+  String get mismatch;
+
+  /// No description provided for @fileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the file or storage. Try again.'**
+  String get fileError;
+
+  /// No description provided for @removeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove copy'**
+  String get removeCopy;
+
+  /// No description provided for @removePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this model from Helpmate? Any original file stays in place.'**
+  String get removePrompt;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed locally'**
+  String get installed;
+
+  /// No description provided for @emptyModel.
+  ///
+  /// In en, this message translates to:
+  /// **'No model installed'**
+  String get emptyModel;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @downloadModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download SmolLM2 · 105.5 MB'**
+  String get downloadModel;
+
+  /// No description provided for @downloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and install'**
+  String get downloadAction;
+
+  /// No description provided for @downloadPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Download SmolLM2 135M Instruct (Q4_K_M) from Hugging Face? This uses 105.5 MB of data. Helpmate checks the SHA-256 before saving the model.'**
+  String get downloadPrompt;
+
+  /// No description provided for @offlineFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Or import a trusted GGUF v2 or v3 file offline'**
+  String get offlineFile;
+
+  /// No description provided for @downloadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check your connection and retry.'**
+  String get downloadError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

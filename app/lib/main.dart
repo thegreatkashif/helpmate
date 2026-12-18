@@ -5,6 +5,7 @@ import 'device.dart';
 import 'doctor.dart';
 import 'l10n/app_localizations.dart';
 import 'theme.dart';
+import 'model_page.dart';
 
 void main() => runApp(const Helpmate());
 
@@ -165,6 +166,15 @@ class _HelpmateState extends State<Helpmate> {
                         ),
                       ] else ...[
                         Heading(t.headline),
+                        FilledButton.icon(
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const ModelPage(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.storage),
+                          label: Text(t.models),
+                        ),
                         for (final (icon, label, color) in [
                           (Icons.description_outlined, t.paper, 0xffd8f4e8),
                           (Icons.mic_none, t.speak, 0xffffe7b9),
