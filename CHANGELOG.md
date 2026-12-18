@@ -4,6 +4,12 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+### Added
+- English and Hindi Plans preview with local pricing estimates, feature access checks and informational upgrade messages for paid features only.
+
+### Changed
+- Redesigned onboarding, Hardware Doctor, home and model management with adaptive layouts for small phones, landscape, large text and wide windows.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
