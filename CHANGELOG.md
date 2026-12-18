@@ -4,6 +4,9 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+### Added
+- Local GGUF installation preview for Android and Windows with optional SHA-256 comparison, cancellation and removal.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
