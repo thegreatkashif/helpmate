@@ -3,6 +3,26 @@
 #include <flutter_linux/flutter_linux.h>
 
 #include "flutter/generated_plugin_registrant.h"
+#include <sys/statvfs.h>
+#include <sys/sysinfo.h>
+#include <sys/utsname.h>
+
+static void profile(FlMethodChannel*, FlMethodCall* call, gpointer) {
+  struct sysinfo info {};
+  struct statvfs disk {};
+  struct utsname arch {};
+  if (sysinfo(&info) || statvfs(g_get_home_dir(), &disk) || uname(&arch)) {
+    fl_method_call_respond_error(call, "unavailable", nullptr, nullptr, nullptr);
+    return;
+  }
+  g_autoptr(FlValue) data = fl_value_new_map();
+  fl_value_set_string_take(data, "ram", fl_value_new_int(
+      static_cast<int64_t>(info.totalram) * info.mem_unit));
+  fl_value_set_string_take(data, "free", fl_value_new_int(
+      static_cast<int64_t>(disk.f_bavail) * disk.f_frsize));
+  fl_value_set_string_take(data, "abi", fl_value_new_string(arch.machine));
+  fl_method_call_respond_success(call, data, nullptr);
+}
 
 struct _MyApplication {
   GtkApplication parent_instance;
@@ -55,6 +75,11 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  g_autoptr(FlMethodChannel) channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+      "helpmate/device", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(channel, profile, nullptr, nullptr);
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
