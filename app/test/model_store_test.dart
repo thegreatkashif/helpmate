@@ -93,4 +93,53 @@ void main() {
       expect(await dir.list().toList(), hasLength(1));
     },
   );
+
+  test('a second store cannot replace an active partial import', () async {
+    final first = store;
+    final second = ModelStore(Directory('${dir.path}/.'));
+    Stream<List<int>> overlapping() async* {
+      yield bytes.sublist(0, 128);
+      store = second;
+      await expectLater(add(), throwsA(InstallIssue.busy));
+      yield bytes.sublist(128);
+    }
+
+    final model = await add(stream: overlapping());
+    expect(await first.current(), model);
+    await second.remove(model);
+    expect(await first.current(), isNull);
+  });
+
+  test('removal reserves the slot until deletion completes', () async {
+    final model = await add();
+    final removal = store.remove(model);
+    await expectLater(
+      ModelStore(dir).remove(model),
+      throwsA(InstallIssue.busy),
+    );
+    await removal;
+    expect(await add(), model);
+  });
+
+  test('cancellation before transfer never reads the source', () async {
+    var opened = false;
+    Stream<List<int>> source() async* {
+      opened = true;
+      yield bytes;
+    }
+
+    await expectLater(
+      store.install(
+        name: 'test.gguf',
+        size: bytes.length,
+        available: ModelStore.reserve + bytes.length,
+        bytes: source(),
+        progress: (_) {},
+        cancelled: () => true,
+      ),
+      throwsA(InstallIssue.cancelled),
+    );
+    expect(opened, isFalse);
+    expect(await dir.list().toList(), isEmpty);
+  });
 }
