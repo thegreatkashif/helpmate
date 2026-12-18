@@ -199,6 +199,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Works offline'**
   String get private;
+
+  /// No description provided for @models.
+  ///
+  /// In en, this message translates to:
+  /// **'Local model'**
+  String get models;
+
+  /// No description provided for @importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import one GGUF v2 or v3 file from a trusted source. Helpmate stores a private copy. Running models is coming later.'**
+  String get importHint;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose GGUF file'**
+  String get chooseFile;
+
+  /// No description provided for @hashLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Publisher SHA-256 (optional)'**
+  String get hashLabel;
+
+  /// No description provided for @hashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the 64-character checksum from the publisher.'**
+  String get hashHint;
+
+  /// No description provided for @badFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is incomplete or has an unsupported GGUF header.'**
+  String get badFile;
+
+  /// No description provided for @lowSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space for the file plus 256 MiB, then try again.'**
+  String get lowSpace;
+
+  /// No description provided for @mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Checksum mismatch. Check the original file and publisher hash.'**
+  String get mismatch;
+
+  /// No description provided for @fileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the file or storage. Try again.'**
+  String get fileError;
+
+  /// No description provided for @removeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove copy'**
+  String get removeCopy;
+
+  /// No description provided for @removePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the installed copy? Your original file will stay where it is.'**
+  String get removePrompt;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed locally'**
+  String get installed;
+
+  /// No description provided for @emptyModel.
+  ///
+  /// In en, this message translates to:
+  /// **'No model installed'**
+  String get emptyModel;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

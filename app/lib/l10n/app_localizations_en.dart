@@ -63,4 +63,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get private => 'Works offline';
+
+  @override
+  String get models => 'Local model';
+
+  @override
+  String get importHint => 'Import one GGUF v2 or v3 file from a trusted source. Helpmate stores a private copy. Running models is coming later.';
+
+  @override
+  String get chooseFile => 'Choose GGUF file';
+
+  @override
+  String get hashLabel => 'Publisher SHA-256 (optional)';
+
+  @override
+  String get hashHint => 'Use the 64-character checksum from the publisher.';
+
+  @override
+  String get badFile => 'This file is incomplete or has an unsupported GGUF header.';
+
+  @override
+  String get lowSpace => 'Free up space for the file plus 256 MiB, then try again.';
+
+  @override
+  String get mismatch => 'Checksum mismatch. Check the original file and publisher hash.';
+
+  @override
+  String get fileError => 'Could not access the file or storage. Try again.';
+
+  @override
+  String get removeCopy => 'Remove copy';
+
+  @override
+  String get removePrompt => 'Delete the installed copy? Your original file will stay where it is.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get installed => 'Installed locally';
+
+  @override
+  String get emptyModel => 'No model installed';
+
+  @override
+  String get retry => 'Retry';
 }

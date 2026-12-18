@@ -63,4 +63,49 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get private => 'बिना इंटरनेट के चलता है';
+
+  @override
+  String get models => 'स्थानीय मॉडल';
+
+  @override
+  String get importHint => 'भरोसेमंद स्रोत की एक GGUF v2 या v3 फ़ाइल चुनें। Helpmate इसकी निजी कॉपी रखेगा। मॉडल चलाने की सुविधा बाद में आएगी।';
+
+  @override
+  String get chooseFile => 'GGUF फ़ाइल चुनें';
+
+  @override
+  String get hashLabel => 'प्रकाशक का SHA-256 (वैकल्पिक)';
+
+  @override
+  String get hashHint => 'प्रकाशक का 64 अक्षरों वाला चेकसम डालें।';
+
+  @override
+  String get badFile => 'फ़ाइल अधूरी है या इसका GGUF हेडर समर्थित नहीं है।';
+
+  @override
+  String get lowSpace => 'फ़ाइल के अलावा 256 MiB जगह खाली करें और फिर कोशिश करें।';
+
+  @override
+  String get mismatch => 'चेकसम मेल नहीं खाता। मूल फ़ाइल और प्रकाशक का हैश जाँचें।';
+
+  @override
+  String get fileError => 'फ़ाइल या स्टोरेज उपलब्ध नहीं है। फिर कोशिश करें।';
+
+  @override
+  String get removeCopy => 'कॉपी हटाएँ';
+
+  @override
+  String get removePrompt => 'इंस्टॉल की गई कॉपी हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get installed => 'डिवाइस पर इंस्टॉल है';
+
+  @override
+  String get emptyModel => 'कोई मॉडल इंस्टॉल नहीं है';
+
+  @override
+  String get retry => 'फिर कोशिश करें';
 }
