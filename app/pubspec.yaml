@@ -60,6 +60,8 @@ dev_dependencies:
 flutter:
   assets:
     - assets/models.json
+    - assets/orbit.webp
+    - config/tiers.json
   generate: true
 
   # The following line ensures that the Material Icons font is

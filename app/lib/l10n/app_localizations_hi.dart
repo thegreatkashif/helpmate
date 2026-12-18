@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,7 +13,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get welcome => 'अपनी भाषा चुनें';
 
   @override
-  String get intro => 'अपने डिवाइस पर दस्तावेज़ समझने, बोलने और लिखने में मदद पाएँ।';
+  String get intro => 'Helpmate में इस्तेमाल करने के लिए अपनी भाषा चुनें।';
 
   @override
   String get next => 'आगे बढ़ें';
@@ -24,7 +25,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get check => 'डिवाइस की जाँच हो रही है…';
 
   @override
-  String get unknown => 'डिवाइस की जानकारी नहीं मिली। आप फिर भी Helpmate देख सकते हैं।';
+  String get unknown =>
+      'डिवाइस की जानकारी नहीं मिली। आप फिर भी Helpmate देख सकते हैं।';
 
   @override
   String get space => 'सबसे छोटे मॉडल के लिए भी और खाली जगह चाहिए।';
@@ -62,13 +64,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get soon => 'जल्द आ रहा है';
 
   @override
-  String get private => 'बिना इंटरनेट के चलता है';
+  String get private => 'ऑफ़लाइन इस्तेमाल के लिए';
 
   @override
   String get models => 'स्थानीय मॉडल';
 
   @override
-  String get importHint => 'एक मॉडल डिवाइस पर इंस्टॉल करें। एआई सुविधाएँ बाद में आएँगी।';
+  String get importHint =>
+      'एक मॉडल डिवाइस पर इंस्टॉल करें। एआई सुविधाएँ बाद में आएँगी।';
 
   @override
   String get chooseFile => 'GGUF फ़ाइल चुनें';
@@ -83,10 +86,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get badFile => 'फ़ाइल अधूरी है या इसका GGUF हेडर समर्थित नहीं है।';
 
   @override
-  String get lowSpace => 'फ़ाइल के अलावा 256 MiB जगह खाली करें और फिर कोशिश करें।';
+  String get lowSpace =>
+      'फ़ाइल के अलावा 256 MiB जगह खाली करें और फिर कोशिश करें।';
 
   @override
-  String get mismatch => 'चेकसम मेल नहीं खाता। मूल फ़ाइल और प्रकाशक का हैश जाँचें।';
+  String get mismatch =>
+      'चेकसम मेल नहीं खाता। मूल फ़ाइल और प्रकाशक का हैश जाँचें।';
 
   @override
   String get fileError => 'फ़ाइल या स्टोरेज उपलब्ध नहीं है। फिर कोशिश करें।';
@@ -95,7 +100,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get removeCopy => 'कॉपी हटाएँ';
 
   @override
-  String get removePrompt => 'Helpmate से मॉडल हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
+  String get removePrompt =>
+      'Helpmate से मॉडल हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
 
   @override
   String get cancel => 'रद्द करें';
@@ -116,11 +122,75 @@ class AppLocalizationsHi extends AppLocalizations {
   String get downloadAction => 'डाउनलोड और इंस्टॉल करें';
 
   @override
-  String get downloadPrompt => 'Hugging Face से SmolLM2 135M Instruct (Q4_K_M) डाउनलोड करें? इसमें 105.5 MB डेटा लगेगा। Helpmate मॉडल सहेजने से पहले SHA-256 जाँचेगा।';
+  String get downloadPrompt =>
+      'Hugging Face से SmolLM2 135M Instruct (Q4_K_M) डाउनलोड करें? इसमें 105.5 MB डेटा लगेगा। Helpmate मॉडल सहेजने से पहले SHA-256 जाँचेगा।';
 
   @override
   String get offlineFile => 'या भरोसेमंद GGUF v2 या v3 फ़ाइल ऑफ़लाइन चुनें';
 
   @override
-  String get downloadError => 'डाउनलोड विफल रहा। इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।';
+  String get downloadError =>
+      'डाउनलोड विफल रहा। इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get details => 'डिवाइस की जानकारी';
+
+  @override
+  String get manage => 'मॉडल इंस्टॉल या प्रबंधित करें';
+
+  @override
+  String get tools => 'विकास में मौजूद टूल';
+
+  @override
+  String get changeLanguage => 'भाषा बदलें';
+
+  @override
+  String get plans => 'प्लान';
+
+  @override
+  String get forever => 'हमेशा मुफ़्त';
+
+  @override
+  String get freeNote =>
+      'ऑफ़लाइन असीमित इस्तेमाल। डिवाइस पर सभी एआई सुविधाएँ मुफ़्त रहेंगी।';
+
+  @override
+  String get currentPlan => 'वर्तमान प्लान';
+
+  @override
+  String get preview =>
+      'ये प्रस्तावित सुविधाएँ और अनुमानित कीमतें हैं। सशुल्क प्लान अभी उपलब्ध नहीं हैं।';
+
+  @override
+  String foreverPrice(Object price) {
+    return 'हमेशा ₹$price';
+  }
+
+  @override
+  String monthly(Object price) {
+    return '₹$price/माह';
+  }
+
+  @override
+  String yearly(Object price) {
+    return '₹$price/वर्ष';
+  }
+
+  @override
+  String includes(Object plan) {
+    return '$plan की सभी सुविधाओं के साथ';
+  }
+
+  @override
+  String upgrade(Object plan) {
+    return '$plan में अपग्रेड';
+  }
+
+  @override
+  String get plusNote =>
+      'बैकअप रखें और डिवाइस सिंक करें। टेम्पलेट से एक्सपोर्ट करें और ईमेल सहायता पाएँ।';
+
+  @override
+  String get proNote =>
+      'टीम के साथ कई दस्तावेज़ों पर काम करें। क्लाउड एआई आपकी अनुमति तक बंद रहेगा।';
 }

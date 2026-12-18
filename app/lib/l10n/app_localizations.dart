@@ -62,7 +62,8 @@ import 'app_localizations_hi.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,15 +83,16 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hi')
+    Locale('hi'),
   ];
 
   /// No description provided for @welcome.
@@ -101,7 +104,7 @@ abstract class AppLocalizations {
   /// No description provided for @intro.
   ///
   /// In en, this message translates to:
-  /// **'Get help with documents, speaking and writing, right on your device.'**
+  /// **'Choose the language you’d like to use in Helpmate.'**
   String get intro;
 
   /// No description provided for @next.
@@ -197,7 +200,7 @@ abstract class AppLocalizations {
   /// No description provided for @private.
   ///
   /// In en, this message translates to:
-  /// **'Works offline'**
+  /// **'Built for offline use'**
   String get private;
 
   /// No description provided for @models.
@@ -319,9 +322,106 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download failed. Check your connection and retry.'**
   String get downloadError;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Device details'**
+  String get details;
+
+  /// No description provided for @manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Install or manage a model'**
+  String get manage;
+
+  /// No description provided for @tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools in development'**
+  String get tools;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get changeLanguage;
+
+  /// No description provided for @plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plans;
+
+  /// No description provided for @forever.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever'**
+  String get forever;
+
+  /// No description provided for @freeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited offline use. All on-device AI stays free.'**
+  String get freeNote;
+
+  /// No description provided for @currentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentPlan;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned features • Prices are estimates. Paid plans are not available yet.'**
+  String get preview;
+
+  /// No description provided for @foreverPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{price} forever'**
+  String foreverPrice(Object price);
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{price}/month'**
+  String monthly(Object price);
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{price}/year'**
+  String yearly(Object price);
+
+  /// No description provided for @includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in {plan}, plus'**
+  String includes(Object plan);
+
+  /// No description provided for @upgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to {plan}'**
+  String upgrade(Object plan);
+
+  /// No description provided for @plusNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a backup and sync between devices. Export with templates and get email support.'**
+  String get plusNote;
+
+  /// No description provided for @proNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Work on batches with your team. Optional cloud AI stays off until you choose it.'**
+  String get proNote;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -330,25 +430,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hi': return AppLocalizationsHi();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
