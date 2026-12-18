@@ -1,0 +1,20 @@
+{
+"welcome":"Choose your language",
+"intro":"Get help with documents, speaking and writing, right on your device.",
+"next":"Continue",
+"doctor":"Hardware Doctor",
+"check":"Checking your device…",
+"unknown":"We couldn't measure this device. You can still explore Helpmate.",
+"space":"More free space is needed for even the smallest model.",
+"fit":"Based on memory and free space, try {size} (quantized). This is an estimate. Nothing has been downloaded.",
+"memory":"Memory",
+"disk":"Free space",
+"cores":"CPU cores",
+"home":"Go to home",
+"headline":"How can I help?",
+"paper":"Explain a paper",
+"speak":"Speak",
+"write":"Write",
+"soon":"Coming soon",
+"private":"Works offline"
+}
