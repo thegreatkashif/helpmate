@@ -1,0 +1,41 @@
+{
+  "currency": "INR",
+  "placeholder": true,
+  "tiers": [
+    {
+      "id": "free", "name": "Free", "monthly": 0, "forever": true,
+      "features": ["on_device_chat", "explain_paper", "voice_in", "voice_out", "writing", "languages", "knowledge_packs", "basic_export", "community_support", "local_models"]
+    },
+    {
+      "id": "plus", "name": "Plus", "monthly": 99, "yearly": 799,
+      "features": ["backup_sync", "full_export", "premium_voices", "early_models", "email_support"]
+    },
+    {
+      "id": "pro", "name": "Pro", "monthly": 299,
+      "features": ["cloud_ai", "batch_processing", "team_workspace", "invoices", "gst_helpers", "priority_support"]
+    }
+  ],
+  "labels": {
+    "on_device_chat": ["On-device chat", "डिवाइस पर चैट"],
+    "explain_paper": ["Scan and explain documents (OCR)", "दस्तावेज़ स्कैन करके समझें (OCR)"],
+    "voice_in": ["Speech to text", "बोलकर लिखें"],
+    "voice_out": ["Read aloud", "लिखा हुआ सुनें"],
+    "writing": ["Writing assistant", "लिखने में मदद"],
+    "languages": ["All languages", "सभी भाषाएँ"],
+    "knowledge_packs": ["All community knowledge packs", "सभी सामुदायिक ज्ञान पैक"],
+    "basic_export": ["Text and simple PDF export", "टेक्स्ट और साधारण PDF एक्सपोर्ट"],
+    "community_support": ["GitHub community support", "GitHub समुदाय की सहायता"],
+    "local_models": ["All on-device AI and local models", "डिवाइस पर सभी एआई सुविधाएँ और मॉडल"],
+    "backup_sync": ["Encrypted backup and phone–PC sync", "एन्क्रिप्टेड बैकअप और फ़ोन व पीसी में सिंक"],
+    "full_export": ["Word and PDF templates", "Word और PDF टेम्पलेट"],
+    "premium_voices": ["Higher-quality voices", "बेहतर गुणवत्ता वाली आवाज़ें"],
+    "early_models": ["Early access to new models", "नए मॉडल का जल्दी ऐक्सेस"],
+    "email_support": ["Email support", "ईमेल सहायता"],
+    "cloud_ai": ["Limited cloud AI for complex tasks, off by default", "कठिन कामों के लिए सीमित क्लाउड एआई, केवल आपकी अनुमति से"],
+    "batch_processing": ["Process multiple documents at once", "एक साथ कई दस्तावेज़ों पर काम"],
+    "team_workspace": ["Shop and team workspace", "दुकान और टीम का साझा कार्यक्षेत्र"],
+    "invoices": ["Invoice tools", "बिल बनाने के टूल"],
+    "gst_helpers": ["GST helpers", "जीएसटी में मदद"],
+    "priority_support": ["Priority support", "प्राथमिकता वाली सहायता"]
+  }
+}
