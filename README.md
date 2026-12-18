@@ -6,7 +6,11 @@ A free offline helper for documents, voice and writing. Built with Flutter for A
 
 Choose English or Hindi and check which model size could fit your device. Explain a paper, Speak and Write are previews. Model installation works now. The app does not run inference yet.
 
-The Apache-2.0 core stays free forever, including all on-device AI and language packs. Optional Plus and Pro services will fund sync, cloud computing and support. See [tiers](docs/tiers.md).
+## Free forever
+
+The Apache-2.0 core includes unlimited offline use of all on-device AI, every language, all community knowledge packs and basic exports. Free has no trial period.
+
+Open **Plans** from the home screen to preview Free, Plus and Pro in English or Hindi. Prices are estimates from the [bundled catalog](app/config/tiers.json). Paid plans are coming soon. No account or purchase is required. See [what each plan includes](docs/tiers.md) and [how Helpmate stays free](docs/monetization.md).
 
 Follow [Fedora setup](docs/setup-fedora.md), then run `cd app && flutter run -d DEVICE_ID`. See [roadmap](ROADMAP.md) and [contributing](CONTRIBUTING.md).
 

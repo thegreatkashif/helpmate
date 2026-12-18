@@ -8,6 +8,7 @@ import 'l10n/app_localizations.dart';
 import 'model_source.dart';
 import 'model_store.dart';
 import 'starter_model.dart';
+import 'theme.dart';
 
 class ModelPage extends StatefulWidget {
   const ModelPage({super.key, this.store});
@@ -69,6 +70,7 @@ class _ModelPageState extends State<ModelPage> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
+          scrollable: true,
           title: Text(action),
           content: Text(download ? t.downloadPrompt : t.removePrompt),
           actions: [
@@ -150,99 +152,92 @@ class _ModelPageState extends State<ModelPage> {
     final t = AppLocalizations.of(context)!;
     return PopScope(
       canPop: !busy,
-      child: Scaffold(
-        appBar: AppBar(title: Text(t.models)),
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 480),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 20,
-                  children: [
-                    Icon(
-                      Icons.storage_rounded,
-                      size: 58,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    Text(t.importHint, style: const TextStyle(fontSize: 18)),
-                    if (busy) ...[
-                      LinearProgressIndicator(value: progress),
-                      if (progress != null) ...[
-                        Text('${(progress! * 100).floor()}%'),
-                        OutlinedButton(
-                          onPressed: cancelled
-                              ? null
-                              : () {
-                                  transfer?.cancel();
-                                  setState(() => cancelled = true);
-                                },
-                          child: Text(t.cancel),
-                        ),
-                      ],
-                    ] else if (store == null) ...[
-                      Text(t.fileError),
-                      FilledButton(
-                        onPressed: () {
-                          setState(() => busy = true);
-                          _load();
+      child: AdaptivePage(
+        header: BrandBar(back: busy ? null : () => Navigator.pop(context)),
+        intro: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 12,
+          children: [
+            const Orbit(compact: true),
+            Heading(t.models),
+            Text(t.importHint, textAlign: TextAlign.center, style: sub),
+          ],
+        ),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          spacing: 16,
+          children: [
+            if (busy) ...[
+              LinearProgressIndicator(value: progress),
+              if (progress != null) ...[
+                Text('${(progress! * 100).floor()}%'),
+                OutlinedButton(
+                  onPressed: cancelled
+                      ? null
+                      : () {
+                          transfer?.cancel();
+                          setState(() => cancelled = true);
                         },
-                        child: Text(t.retry),
-                      ),
-                    ] else ...[
-                      if (model case final m?) ...[
-                        if (m.digest == StarterModel.digest)
-                          const Text('SmolLM2 135M Instruct · Q4_K_M'),
-                        Text(
-                          '${t.installed} • ${(m.size / 1e6).toStringAsFixed(2)} MB',
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        SelectableText('SHA-256\n${m.digest}'),
-                      ] else ...[
-                        Text(t.emptyModel),
-                        FilledButton.icon(
-                          onPressed: () => _change(t, download: true),
-                          icon: const Icon(Icons.download),
-                          label: Text(t.downloadModel),
-                        ),
-                        const Divider(),
-                        Text(t.offlineFile),
-                        TextField(
-                          controller: hash,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          decoration: InputDecoration(
-                            border: const OutlineInputBorder(),
-                            labelText: t.hashLabel,
-                            helperText: t.hashHint,
-                            helperMaxLines: 4,
-                          ),
-                        ),
-                      ],
-                      if (error != null)
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            error!,
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                          ),
-                        ),
-                      FilledButton(
-                        onPressed: () => _change(t),
-                        child: Text(
-                          model == null ? t.chooseFile : t.removeCopy,
-                        ),
-                      ),
-                    ],
-                  ],
+                  child: Text(t.cancel),
                 ),
+              ],
+            ] else if (store == null) ...[
+              Text(t.fileError),
+              FilledButton(
+                onPressed: () {
+                  setState(() => busy = true);
+                  _load();
+                },
+                child: Text(t.retry),
               ),
-            ),
-          ),
+            ] else ...[
+              if (model case final m?) ...[
+                if (m.digest == StarterModel.digest)
+                  const Text('SmolLM2 135M Instruct · Q4_K_M'),
+                Text(
+                  '${t.installed} • ${(m.size / 1e6).toStringAsFixed(2)} MB',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                SelectableText('SHA-256\n${m.digest}'),
+              ] else ...[
+                Text(t.emptyModel),
+                FilledButton.icon(
+                  onPressed: () => _change(t, download: true),
+                  icon: const Icon(Icons.download),
+                  label: Text(t.downloadModel),
+                ),
+                const Divider(),
+                Text(t.offlineFile),
+                Text(t.hashLabel),
+                TextField(
+                  controller: hash,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(
+                    border: const OutlineInputBorder(),
+
+                    helperText: t.hashHint,
+                    helperMaxLines: 10,
+                  ),
+                ),
+              ],
+              if (error != null)
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+              OutlinedButton(
+                onPressed: () => _change(t),
+                child: Text(model == null ? t.chooseFile : t.removeCopy),
+              ),
+            ],
+          ],
         ),
       ),
     );
