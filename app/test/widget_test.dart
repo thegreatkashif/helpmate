@@ -1,30 +1,60 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import "dart:io";
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter_test/flutter_test.dart';
 import 'package:helpmate/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  final catalog = File("assets/models.json").readAsStringSync();
+  for (final hindi in [false, true]) {
+    testWidgets(
+      'onboarding, device estimate and home in ${hindi ? "Hindi" : "English"}',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 720);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(
+          Helpmate(
+            catalog: catalog,
+            measure: () async => (
+              ramGB: 4.0,
+              freeGB: 10.0,
+              abi: 'arm64',
+              platform: 'android',
+              cores: 8,
+            ),
+          ),
+        );
+        Future<void> tap(String text) async {
+          final target = find.text(text);
+          await tester.ensureVisible(target);
+          await tester.pumpAndSettle();
+          await tester.tap(target);
+          await tester.pumpAndSettle();
+        }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+        expect(find.text('English'), findsOneWidget);
+        if (hindi) await tap('हिन्दी');
+        await tap(hindi ? 'आगे बढ़ें' : 'Continue');
+        expect(
+          find.text(hindi ? 'हार्डवेयर जाँच' : 'Hardware Doctor'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('1.5–3'), findsOneWidget);
+        await tap(hindi ? 'होम पर जाएँ' : 'Go to home');
+        expect(
+          find.text(hindi ? 'जल्द आ रहा है' : 'Coming soon'),
+          findsNWidgets(3),
+        );
+        for (final label
+            in hindi
+                ? ['दस्तावेज़ समझें', 'बोलें', 'लिखें']
+                : ['Explain a paper', 'Speak', 'Write']) {
+          expect(find.text(label), findsOneWidget);
+        }
+      },
+    );
+  }
 }

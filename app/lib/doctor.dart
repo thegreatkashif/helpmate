@@ -24,8 +24,9 @@ class ModelRecommender {
     if (!profile.ramGB.isFinite ||
         !profile.freeGB.isFinite ||
         profile.ramGB <= 0 ||
-        profile.freeGB < 0)
+        profile.freeGB < 0) {
       return unknown;
+    }
     for (final rule in _rules) {
       if (profile.ramGB >= rule['ram'] && profile.freeGB >= rule['disk']) {
         return fit(rule[language] ?? rule['en']);
