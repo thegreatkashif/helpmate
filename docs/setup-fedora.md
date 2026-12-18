@@ -9,7 +9,7 @@ echo 'export PATH="$HOME/development/flutter/bin:$HOME/Android/Sdk/platform-tool
 source ~/.bashrc
 ```
 
-Download the Linux archive from [Android Studio](https://developer.android.com/studio), extract android-studio into your home directory and launch ~/android-studio/bin/studio. Complete setup with SDK location ~/Android/Sdk. In SDK Manager install the latest stable Android SDK platform (including API 37), Build Tools, Platform Tools, Command-line Tools (latest), CMake and NDK (side by side).
+Download the Linux archive from [Android Studio](https://developer.android.com/studio), extract android-studio into your home directory and launch ~/android-studio/bin/studio. Complete setup with SDK location ~/Android/Sdk. In SDK Manager install the latest stable Android SDK platform (including APIs 36 and 37), Build Tools, Platform Tools, Command-line Tools (latest), CMake and NDK (side by side).
 
 ```sh
 flutter config --android-sdk ~/Android/Sdk --jdk-dir ~/android-studio/jbr
