@@ -4,6 +4,15 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+### Added
+- Offline document reader with image and PDF OCR, editable text, page navigation and copyable highlights in the English and Hindi interface.
+- Optional CPU inference to select a key sentence using the installed GGUF model. Controlled phrase replacements and basic explanations also work without AI.
+
+### Fixed
+- Serialized overlapping local model operations and stopped cancelled imports before opening the stream.
+
 ## [0.2.1] - 2026-12-18
 
 ### Added
