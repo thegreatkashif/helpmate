@@ -36,9 +36,13 @@ jobs:
           flutter build apk --release
           cp build/app/outputs/bundle/release/app-release.aab "../helpmate-$variant.aab"
           cp build/app/outputs/flutter-apk/app-release.apk "../helpmate-$variant.apk"
-      - run: gh release create "$GITHUB_REF_NAME" helpmate-*.aab helpmate-*.apk --verify-tag --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-artifacts
+          path: |
+            helpmate-*.aab
+            helpmate-*.apk
+
   windows:
     runs-on: windows-latest
     steps:
@@ -53,12 +57,23 @@ jobs:
         run: |
           cd build/windows/x64/runner/Release
           7z a ../../../../../Helpmate-Windows-${{ github.ref_name }}.zip *
-      - name: Upload Windows
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
         with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: Helpmate-Windows-${{ github.ref_name }}.zip
-          asset_name: Helpmate-Windows-${{ github.ref_name }}.zip
-          asset_content_type: application/zip
+          name: windows-artifacts
+          path: Helpmate-Windows-${{ github.ref_name }}.zip
+
+  release:
+    needs: [bundle, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-artifacts
+          path: artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-artifacts
+          path: artifacts
+      - run: gh release create "${{ github.ref_name }}" artifacts/* --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
