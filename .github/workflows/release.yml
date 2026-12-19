@@ -60,7 +60,6 @@ jobs:
           cd build/windows/x64/runner/Release
           7z a ../../../../Helpmate-Windows-${{ github.ref_name }}.zip *
       - uses: actions/upload-artifact@v4
-        working-directory: app
         with:
           name: windows-artifacts
           path: Helpmate-Windows-${{ github.ref_name }}.zip
