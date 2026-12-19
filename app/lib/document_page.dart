@@ -29,6 +29,7 @@ class _DocumentPageState extends State<DocumentPage> {
   final editor = TextEditingController();
   final scroll = ScrollController();
   DocumentFile? pdf;
+  final edits = <int, String>{};
   int page = 0, pages = 1;
   bool reading = false;
   String? error;
@@ -57,7 +58,8 @@ class _DocumentPageState extends State<DocumentPage> {
     int index = 0,
     int count = 1,
   }) {
-    editor.text = text;
+    if (source == null || !identical(source, pdf)) edits.clear();
+    editor.text = edits[index] ?? text;
     pdf = source;
     pages = count;
     page = index;
@@ -75,7 +77,9 @@ class _DocumentPageState extends State<DocumentPage> {
     try {
       final input = index == null ? await widget.pick() : pdf;
       if (input == null || !mounted) return;
-      final data = await widget.read(input, index ?? 0, hindi);
+      final data = edits.containsKey(index)
+          ? (text: edits[index]!, pages: pages)
+          : await widget.read(input, index ?? 0, hindi);
       if (!mounted) return;
       replace(
         data.text,
@@ -83,14 +87,15 @@ class _DocumentPageState extends State<DocumentPage> {
         index: index ?? 0,
         count: data.pages,
       );
-      if (data.text.isEmpty) error = t.emptyDoc;
+      if (editor.text.isEmpty) error = t.emptyDoc;
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         error = switch (e) {
           DocumentIssue.size || DocumentIssue.tooLong => t.largeDoc,
           DocumentIssue.empty => t.emptyDoc,
           _ => t.readError,
         };
+      }
     } finally {
       if (mounted) setState(() => reading = false);
     }
@@ -235,7 +240,8 @@ class _DocumentPageState extends State<DocumentPage> {
           autocorrect: false,
           keyboardType: TextInputType.multiline,
           style: const TextStyle(fontSize: 17, height: 1.55),
-          onChanged: (_) {
+          onChanged: (value) {
+            if (pdf != null) edits[page] = value;
             if (error != null) setState(() => error = null);
           },
           decoration: InputDecoration(
@@ -336,9 +342,10 @@ class _Results extends StatelessWidget {
                 .map((s) => [s.$1, ...s.$2].join('\n'))
                 .join('\n\n');
             await Clipboard.setData(ClipboardData(text: text));
-            if (context.mounted)
+            if (context.mounted) {
               ScaffoldMessenger.of(context)
                   .showSnackBar(SnackBar(content: Text(t.copied)));
+            }
           },
           icon: const Icon(Icons.copy_rounded),
           label: Text(t.copyResults),
@@ -439,11 +446,12 @@ class _LocalExplanationState extends State<_LocalExplanation> {
     } catch (_) {
       failed = !stopped;
     } finally {
-      if (mounted)
+      if (mounted) {
         setState(() {
           task = null;
           stopped = false;
         });
+      }
     }
   }
 

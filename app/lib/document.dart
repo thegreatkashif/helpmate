@@ -52,8 +52,9 @@ class DocumentFile {
     Stream<List<int>> source,
   ) async {
     final ext = name.split('.').last.toLowerCase();
-    if (!{'txt', 'jpg', 'jpeg', 'png', 'pdf'}.contains(ext))
+    if (!{'txt', 'jpg', 'jpeg', 'png', 'pdf'}.contains(ext)) {
       throw DocumentIssue.unsupported;
+    }
     final limit = ext == 'txt' ? maxCharacters * 4 : maxFileBytes;
     if (size > limit) throw DocumentIssue.size;
     final data = BytesBuilder(copy: false);
