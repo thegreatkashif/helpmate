@@ -38,4 +38,27 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk "../helpmate-$variant.apk"
       - run: gh release create "$GITHUB_REF_NAME" helpmate-*.aab helpmate-*.apk --verify-tag --generate-notes
         env:
-          GH_TOKEN: ${{ github.token }
+          GH_TOKEN: ${{ github.token }}
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build Windows
+        working-directory: app
+        run: flutter build windows --release
+      - name: Zip Windows
+        run: |
+          cd build/windows/x64/runner/Release
+          7z a ../../../../../Helpmate-Windows-${{ github.ref_name }}.zip *
+      - name: Upload Windows
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: Helpmate-Windows-${{ github.ref_name }}.zip
+          asset_name: Helpmate-Windows-${{ github.ref_name }}.zip
+          asset_content_type: application/zip
