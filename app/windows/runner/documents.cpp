@@ -55,7 +55,7 @@ Value ReadPage(const Map& args) {
   auto language = std::get<bool>(args.at(Value("hindi"))) ? L"hi-IN" : L"en-US";
   auto engine = OcrEngine::TryCreateFromLanguage(Globalization::Language(language));
   if (!engine) engine = OcrEngine::TryCreateFromUserProfileLanguages();
-  if (!engine) throw winrt::hresult_error(E_FAIL);
+  if (!engine) throw winrt::hresult_invalid_argument();
   auto result = engine.RecognizeAsync(bitmap).get();
   std::string text;
   for (const auto& line : result.Lines()) {
