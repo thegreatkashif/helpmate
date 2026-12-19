@@ -2,9 +2,14 @@
 
 A free offline helper for documents, voice and writing. Built with Flutter for Android and Windows.
 
-## Local model installation
+## Explain a paper
 
-Choose English or Hindi and check which model size could fit your device. Explain a paper, Speak and Write are previews. Model installation works now. The app does not run inference yet.
+1. Choose English or Hindi, continue to home and tap **Explain a paper**. Try the library notice, paste text or open a local file.
+2. Choose a PDF page, JPG, PNG or UTF-8 TXT file. Scans and PDFs can be up to 12 MiB. Keep each page or text under 16,000 characters. Android includes English and Hindi OCR. Windows uses the installed OCR language packs.
+3. Correct any recognition mistakes. **Show highlights** groups selected original lines, possible actions and numbers. Review the full source before acting.
+4. **Explain with local AI** uses a compatible installed GGUF chat model to pick a key line. Helpmate simplifies common phrases in English and Hindi and keeps the document's language. Without a model, basic explanations and highlights still work. This is a short reading aid, not a translation or a complete summary.
+
+Documents stay on your device. The app keeps corrections while you switch pages in the reader. Closing it clears the session. Copying highlights puts them on your system clipboard. Speak and Write are future tools.
 
 ## Free forever
 
@@ -25,4 +30,4 @@ From **Local model**, choose **Download SmolLM2** and confirm the 105.5 MB trans
 3. Keep the app open during import. You can cancel while copying. After installation the page shows the size and SHA-256 digest. Reopen the app to check persistence.
 4. To change models use **Remove copy**, confirm, then choose a new file. The original stays in place.
 
-Local import checks the header and byte count. Without a publisher checksum it cannot detect all damaged files. It does not validate model compatibility, run inference, bundle weights or download anything automatically.
+Local import checks the header and byte count. Without a publisher checksum it cannot detect all damaged files. Only load trusted models. Header checks cannot establish model compatibility. Local AI requires a supported 64-bit device and a model small enough for available memory. OCR and highlights work independently.

@@ -38,3 +38,9 @@ target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
 
 # Run the Flutter tool portions of the build. This must not be removed.
 add_dependencies(${BINARY_NAME} flutter_assemble)
+
+# WinRT requires the normal C++ exception model.
+add_library(document_reader STATIC documents.cpp)
+target_compile_features(document_reader PRIVATE cxx_std_20)
+target_link_libraries(document_reader PRIVATE flutter flutter_wrapper_app windowsapp)
+target_link_libraries(${BINARY_NAME} PRIVATE document_reader)

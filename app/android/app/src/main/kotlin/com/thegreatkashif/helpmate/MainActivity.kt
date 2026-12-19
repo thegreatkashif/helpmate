@@ -16,6 +16,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(engine: FlutterEngine) {
         super.configureFlutterEngine(engine)
         configurePicker(engine)
+        configureDocuments(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger, "helpmate/device")
             .setMethodCallHandler { call, result ->
                 if (call.method != "profile") {

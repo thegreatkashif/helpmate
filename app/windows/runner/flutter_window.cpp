@@ -5,6 +5,7 @@
 #include <flutter/standard_method_codec.h>
 
 #include "flutter/generated_plugin_registrant.h"
+void RegisterDocuments(flutter::BinaryMessenger* messenger);
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -27,6 +28,7 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+  RegisterDocuments(flutter_controller_->engine()->messenger());
   using Value = flutter::EncodableValue;
   flutter::MethodChannel<Value> channel(
       flutter_controller_->engine()->messenger(), "helpmate/device",

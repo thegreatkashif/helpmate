@@ -71,7 +71,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get importHint =>
-      'एक मॉडल डिवाइस पर इंस्टॉल करें। एआई सुविधाएँ बाद में आएँगी।';
+      'दस्तावेज़ समझाने के लिए भरोसेमंद GGUF मॉडल इंस्टॉल करें। छोटे मॉडल कुछ बातें छोड़ सकते हैं।';
 
   @override
   String get chooseFile => 'GGUF फ़ाइल चुनें';
@@ -193,4 +193,111 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get proNote =>
       'टीम के साथ कई दस्तावेज़ों पर काम करें। क्लाउड एआई आपकी अनुमति तक बंद रहेगा।';
+
+  @override
+  String get paperHint => 'फ़ोटो, PDF या टेक्स्ट पढ़ें';
+
+  @override
+  String get offline => 'डिवाइस पर';
+
+  @override
+  String get openDoc => 'दस्तावेज़ खोलें';
+
+  @override
+  String get formats => 'PDF, JPG या PNG 12 MB तक · TXT 16,000 अक्षर तक';
+
+  @override
+  String get pasteHint => 'या अपना टेक्स्ट यहाँ लिखें या पेस्ट करें…';
+
+  @override
+  String get example => 'उदाहरण देखें';
+
+  @override
+  String get sampleText =>
+      'पुस्तकालय की सूचना\nआपका कार्ड 30 जून को समाप्त होगा। कृपया 25 जून तक अपना पहचान पत्र काउंटर पर जमा करें। नवीनीकरण शुल्क ₹50 है।';
+
+  @override
+  String get clearDoc => 'दस्तावेज़ हटाएँ';
+
+  @override
+  String get review =>
+      'आगे बढ़ने से पहले टेक्स्ट जाँचें। स्कैन में शब्द या अंक छूट सकते हैं।';
+
+  @override
+  String get readNow => 'मुख्य बातें देखें';
+
+  @override
+  String get reading => 'डिवाइस पर पढ़ रहे हैं…';
+
+  @override
+  String pageCount(Object now, Object total) {
+    return 'पेज $now / $total';
+  }
+
+  @override
+  String get prevPage => 'पिछला पेज';
+
+  @override
+  String get nextPage => 'अगला पेज';
+
+  @override
+  String get readError =>
+      'फ़ाइल नहीं पढ़ पाए। बिना पासवर्ड वाली PDF, साफ़ फ़ोटो या टेक्स्ट आज़माएँ।';
+
+  @override
+  String get largeDoc =>
+      '12 MB तक की फ़ाइल और 16,000 अक्षरों तक का पेज या टेक्स्ट चुनें।';
+
+  @override
+  String get emptyDoc =>
+      'टेक्स्ट नहीं मिला। दूसरा पेज आज़माएँ या टेक्स्ट पेस्ट करें।';
+
+  @override
+  String get highlights => 'एक नज़र में';
+
+  @override
+  String get keyLines => 'दस्तावेज़ से';
+
+  @override
+  String get actionsFound => 'संभावित अगले कदम';
+
+  @override
+  String get figures => 'तारीखें और अंक';
+
+  @override
+  String get editDoc => 'मूल टेक्स्ट देखें';
+
+  @override
+  String get explainNow => 'स्थानीय एआई से समझें';
+
+  @override
+  String get aiTitle => 'सरल शब्दों में';
+
+  @override
+  String get aiHint =>
+      'एआई एक मुख्य पंक्ति चुनता है। कुछ वाक्यांश इसी डिवाइस पर सरल किए जाते हैं। मूल टेक्स्ट जाँचें।';
+
+  @override
+  String get noAI =>
+      'सरल विवरण दिखाया गया है। एआई से मुख्य बात चुनने के लिए स्थानीय मॉडल इंस्टॉल करें।';
+
+  @override
+  String get aiError =>
+      'सरल विवरण दिखाया गया है। 64-बिट डिवाइस पर छोटा चैट मॉडल आज़माएँ।';
+
+  @override
+  String get thinking => 'समझा रहे हैं…';
+
+  @override
+  String get stopAI => 'रोकें';
+
+  @override
+  String get copyResults => 'मुख्य बातें कॉपी करें';
+
+  @override
+  String get copied => 'कॉपी हो गया';
+
+  @override
+  String get sourceOnly =>
+      'इस पेज की चुनी हुई पंक्तियाँ। पूरी जानकारी के लिए मूल टेक्स्ट जाँचें।';
 }

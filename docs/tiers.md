@@ -1,6 +1,6 @@
 # Plans preview
 
-Open **Plans** on the home screen to compare plans in English or Hindi. The list describes where features belong as they ship. Model installation works today. Inference and paid services are still planned. There is no checkout.
+Open **Plans** on the home screen to compare plans in English or Hindi. The list describes where features belong as they ship. Model installation, OCR and local document explanations are available for free. Paid services are still planned. There is no checkout.
 
 | Plan | What's included |
 | --- | --- |
