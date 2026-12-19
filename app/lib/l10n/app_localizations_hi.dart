@@ -204,7 +204,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get openDoc => 'दस्तावेज़ खोलें';
 
   @override
-  String get formats => 'PDF, JPG, PNG या TXT · 12 MB तक';
+  String get formats => 'PDF, JPG या PNG 12 MB तक · TXT 16,000 अक्षर तक';
 
   @override
   String get pasteHint => 'या अपना टेक्स्ट यहाँ लिखें या पेस्ट करें…';
@@ -275,15 +275,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiHint =>
-      'इसी डिवाइस पर चुनी हुई पंक्तियों का उपयोग होगा। एआई गलत हो सकता है। मूल टेक्स्ट जाँचें।';
+      'एआई एक मुख्य पंक्ति चुनता है। कुछ वाक्यांश इसी डिवाइस पर सरल किए जाते हैं। मूल टेक्स्ट जाँचें।';
 
   @override
   String get noAI =>
-      'समझने के लिए उपयुक्त स्थानीय मॉडल इंस्टॉल करें। मुख्य बातें बिना मॉडल भी मिलती हैं।';
+      'सरल विवरण दिखाया गया है। एआई से मुख्य बात चुनने के लिए स्थानीय मॉडल इंस्टॉल करें।';
 
   @override
   String get aiError =>
-      'मॉडल नहीं चल पाया। 64-बिट डिवाइस पर छोटा भरोसेमंद चैट मॉडल आज़माएँ।';
+      'सरल विवरण दिखाया गया है। 64-बिट डिवाइस पर छोटा चैट मॉडल आज़माएँ।';
 
   @override
   String get thinking => 'समझा रहे हैं…';

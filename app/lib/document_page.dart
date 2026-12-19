@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'device.dart';
 import 'document.dart';
 import 'document_source.dart';
 import 'explanation.dart';
@@ -427,26 +428,25 @@ class _LocalExplanationState extends State<_LocalExplanation> {
         missing = true;
         return;
       }
-      if (Abi.current() == Abi.androidArm) throw UnsupportedError('32-bit');
-      final path = '${store.directory.path}/${model.digest}.gguf';
-      final timer = Stopwatch()..start();
-      await for (final token in job.generate(
-        path,
-        widget.excerpts,
-        hindi: hindi,
-      )) {
-        if (!mounted) break;
-        answer += token;
-        if (timer.elapsedMilliseconds >= 80) {
-          setState(() {});
-          timer.reset();
-        }
+      final profile = await readDevice();
+      if (Abi.current() == Abi.androidArm ||
+          model.size > profile.ramGB * 600000000) {
+        throw UnsupportedError('Model exceeds local device budget');
       }
+      if (!mounted || stopped) return;
+      final path = '${store.directory.path}/${model.digest}.gguf';
+      final text = await job
+          .generate(path, widget.excerpts, hindi: hindi)
+          .join();
+      if (!stopped) answer = text;
       if (answer.trim().isEmpty && !stopped) failed = true;
     } catch (_) {
       failed = !stopped;
     } finally {
       if (mounted) {
+        if (missing || failed) {
+          answer = Highlights.from(widget.excerpts).explain('');
+        }
         setState(() {
           task = null;
           stopped = false;
@@ -501,11 +501,16 @@ class _LocalExplanationState extends State<_LocalExplanation> {
                   context,
                   MaterialPageRoute<void>(builder: (_) => const ModelPage()),
                 );
-                if (mounted) setState(() => missing = false);
+                if (mounted) {
+                  setState(() {
+                    missing = false;
+                    answer = '';
+                  });
+                }
               },
               child: Text(t.manage),
             )
-          else if (answer.isEmpty)
+          else if (answer.isEmpty || failed)
             FilledButton(onPressed: run, child: Text(t.explainNow)),
         ],
       ),

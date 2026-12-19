@@ -11,6 +11,22 @@ import 'package:helpmate/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('untrusted model output cannot add claims to the explanation', () {
+    final data = Highlights.from(
+      'Notice\nYou are required to pay ₹50 no later than 25 June.\nDo not send cash.',
+    );
+    for (final reply in ['2', '99', 'You received a refund.', '0', '']) {
+      final answer = data.explain(reply);
+      expect(answer, contains('You must pay ₹50 by 25 June.'));
+      expect(answer, contains('Do not send cash.'));
+      expect(answer, isNot(contains('refund')));
+    }
+    expect(data.explain('2'), startsWith('• You must'));
+    expect(
+      PlainLanguage.simplify('फ़ॉर्म १५ मई के पूर्व प्रस्तुत करें।'),
+      'फ़ॉर्म १५ मई से पहले जमा करें।',
+    );
+  });
   test('keeps exact source wording, dates and amounts in both scripts', () {
     final data = Highlights.from(
       'Notice\nPay ₹1,250.50 by 12.09.2026. Pay ₹1,250.50 by 12.09.2026.\nफ़ॉर्म १५ मई तक जमा करें।',

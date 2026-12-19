@@ -74,3 +74,52 @@ class DocumentFile {
     return text;
   }
 }
+
+/// The model may select a sentence, never supply text or alter amounts.
+/// A small controlled vocabulary handles common administrative phrases.
+extension PlainLanguage on Highlights {
+  String explain(String choice) {
+    final index = int.tryParse(choice.trim());
+    final selected = index != null && index > 0 && index <= keyLines.length
+        ? keyLines[index - 1]
+        : keyLines.first;
+    final lines = {selected, ...actions, ...figures, ...keyLines}.take(4);
+    return lines.map((line) => '• ${simplify(line)}').join('\n\n');
+  }
+
+  static final _phrases = {
+    'prior to': 'before',
+    'subsequent to': 'after',
+    'in the event that': 'if',
+    'in order to': 'to',
+    'no later than': 'by',
+    'are required to': 'must',
+    'is required to': 'must',
+    'please be advised that': '',
+    'at no cost': 'for free',
+    'due to the fact that': 'because',
+    'in the amount of': 'of',
+    'on or before': 'by',
+    'कृपया ध्यान दें कि': '',
+    'के उपरांत': 'के बाद',
+    'के पूर्व': 'से पहले',
+    'आवश्यक है': 'ज़रूरी है',
+    'उपर्युक्त': 'ऊपर बताए गए',
+    'प्रस्तुत करें': 'जमा करें',
+  };
+  static final _pattern = RegExp(
+    '(?<![\\p{L}\\p{M}])(${_phrases.keys.join("|")})(?![\\p{L}\\p{M}])',
+    unicode: true,
+    caseSensitive: false,
+  );
+  static String simplify(String text) {
+    final plain = text
+        .replaceAllMapped(
+          _pattern,
+          (m) => _phrases[m[0]!.toLowerCase()] ?? m[0]!,
+        )
+        .trim();
+    if (plain.isEmpty || plain == text) return text;
+    return plain[0].toUpperCase() + plain.substring(1);
+  }
+}

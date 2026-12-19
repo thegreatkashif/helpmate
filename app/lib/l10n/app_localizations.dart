@@ -440,7 +440,7 @@ abstract class AppLocalizations {
   /// No description provided for @formats.
   ///
   /// In en, this message translates to:
-  /// **'PDF, JPG, PNG or TXT · up to 12 MB'**
+  /// **'PDF, JPG or PNG up to 12 MB · TXT up to 16,000 characters'**
   String get formats;
 
   /// No description provided for @pasteHint.
@@ -566,19 +566,19 @@ abstract class AppLocalizations {
   /// No description provided for @aiHint.
   ///
   /// In en, this message translates to:
-  /// **'Uses selected lines on this device. AI can make mistakes. Check the original.'**
+  /// **'AI picks a key line. Common phrases are simplified on this device. Check the original.'**
   String get aiHint;
 
   /// No description provided for @noAI.
   ///
   /// In en, this message translates to:
-  /// **'Install a compatible local model to get an explanation. Highlights work without one.'**
+  /// **'Basic explanation shown. Install a local model to pick the main point with AI.'**
   String get noAI;
 
   /// No description provided for @aiError.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t run this model. Try a smaller trusted chat model on a 64-bit device.'**
+  /// **'Showing a basic explanation. Try a smaller chat model on a 64-bit device.'**
   String get aiError;
 
   /// No description provided for @thinking.

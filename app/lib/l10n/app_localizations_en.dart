@@ -204,7 +204,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openDoc => 'Open a document';
 
   @override
-  String get formats => 'PDF, JPG, PNG or TXT · up to 12 MB';
+  String get formats =>
+      'PDF, JPG or PNG up to 12 MB · TXT up to 16,000 characters';
 
   @override
   String get pasteHint => 'Or type or paste your text here…';
@@ -274,15 +275,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiHint =>
-      'Uses selected lines on this device. AI can make mistakes. Check the original.';
+      'AI picks a key line. Common phrases are simplified on this device. Check the original.';
 
   @override
   String get noAI =>
-      'Install a compatible local model to get an explanation. Highlights work without one.';
+      'Basic explanation shown. Install a local model to pick the main point with AI.';
 
   @override
   String get aiError =>
-      'Couldn’t run this model. Try a smaller trusted chat model on a 64-bit device.';
+      'Showing a basic explanation. Try a smaller chat model on a 64-bit device.';
 
   @override
   String get thinking => 'Preparing an explanation…';
