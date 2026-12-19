@@ -33,7 +33,9 @@ jobs:
             variant=signed
           fi
           flutter build appbundle --release
+          flutter build apk --release
           cp build/app/outputs/bundle/release/app-release.aab "../helpmate-$variant.aab"
-      - run: gh release create "$GITHUB_REF_NAME" helpmate-*.aab --verify-tag --generate-notes
+          cp build/app/outputs/flutter-apk/app-release.apk "../helpmate-$variant.apk"
+      - run: gh release create "$GITHUB_REF_NAME" helpmate-*.aab helpmate-*.apk --verify-tag --generate-notes
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }
