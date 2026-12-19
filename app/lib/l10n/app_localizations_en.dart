@@ -71,7 +71,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Install one local model. AI features are coming later.';
+      'Install a trusted GGUF model for optional document explanations. Smaller models may miss details.';
 
   @override
   String get chooseFile => 'Choose GGUF file';
@@ -193,4 +193,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get proNote =>
       'Work on batches with your team. Optional cloud AI stays off until you choose it.';
+
+  @override
+  String get paperHint => 'Read a photo, PDF or text';
+
+  @override
+  String get offline => 'On device';
+
+  @override
+  String get openDoc => 'Open a document';
+
+  @override
+  String get formats => 'PDF, JPG, PNG or TXT · up to 12 MB';
+
+  @override
+  String get pasteHint => 'Or type or paste your text here…';
+
+  @override
+  String get example => 'Try a sample';
+
+  @override
+  String get sampleText =>
+      'Library renewal notice\nYour library card expires on 30 June. Please bring your ID to the front desk by 25 June. The renewal fee is ₹50.';
+
+  @override
+  String get clearDoc => 'Clear document';
+
+  @override
+  String get review =>
+      'Check the text before continuing. Scans can miss words or numbers.';
+
+  @override
+  String get readNow => 'Show highlights';
+
+  @override
+  String get reading => 'Reading on this device…';
+
+  @override
+  String pageCount(Object now, Object total) {
+    return 'Page $now of $total';
+  }
+
+  @override
+  String get prevPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get readError =>
+      'Couldn’t read this file. Try an unlocked PDF, a clearer image or paste text.';
+
+  @override
+  String get largeDoc =>
+      'Choose a file up to 12 MB and a page or text under 16,000 characters.';
+
+  @override
+  String get emptyDoc => 'No readable text. Try another page or paste text.';
+
+  @override
+  String get highlights => 'At a glance';
+
+  @override
+  String get keyLines => 'From the document';
+
+  @override
+  String get actionsFound => 'Possible next steps';
+
+  @override
+  String get figures => 'Dates and numbers';
+
+  @override
+  String get editDoc => 'Review original';
+
+  @override
+  String get explainNow => 'Explain with local AI';
+
+  @override
+  String get aiTitle => 'In simple words';
+
+  @override
+  String get aiHint =>
+      'Uses selected lines on this device. AI can make mistakes. Check the original.';
+
+  @override
+  String get noAI =>
+      'Install a compatible local model to get an explanation. Highlights work without one.';
+
+  @override
+  String get aiError =>
+      'Couldn’t run this model. Try a smaller trusted chat model on a 64-bit device.';
+
+  @override
+  String get thinking => 'Preparing an explanation…';
+
+  @override
+  String get stopAI => 'Stop';
+
+  @override
+  String get copyResults => 'Copy highlights';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get sourceOnly =>
+      'Selected lines from this page. Check the original for full details.';
 }

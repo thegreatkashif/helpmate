@@ -212,7 +212,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:
-  /// **'Install one local model. AI features are coming later.'**
+  /// **'Install a trusted GGUF model for optional document explanations. Smaller models may miss details.'**
   String get importHint;
 
   /// No description provided for @chooseFile.
@@ -418,6 +418,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Work on batches with your team. Optional cloud AI stays off until you choose it.'**
   String get proNote;
+
+  /// No description provided for @paperHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a photo, PDF or text'**
+  String get paperHint;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'On device'**
+  String get offline;
+
+  /// No description provided for @openDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a document'**
+  String get openDoc;
+
+  /// No description provided for @formats.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, JPG, PNG or TXT · up to 12 MB'**
+  String get formats;
+
+  /// No description provided for @pasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type or paste your text here…'**
+  String get pasteHint;
+
+  /// No description provided for @example.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sample'**
+  String get example;
+
+  /// No description provided for @sampleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Library renewal notice\nYour library card expires on 30 June. Please bring your ID to the front desk by 25 June. The renewal fee is ₹50.'**
+  String get sampleText;
+
+  /// No description provided for @clearDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear document'**
+  String get clearDoc;
+
+  /// No description provided for @review.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the text before continuing. Scans can miss words or numbers.'**
+  String get review;
+
+  /// No description provided for @readNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show highlights'**
+  String get readNow;
+
+  /// No description provided for @reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading on this device…'**
+  String get reading;
+
+  /// No description provided for @pageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {now} of {total}'**
+  String pageCount(Object now, Object total);
+
+  /// No description provided for @prevPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get prevPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @readError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read this file. Try an unlocked PDF, a clearer image or paste text.'**
+  String get readError;
+
+  /// No description provided for @largeDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file up to 12 MB and a page or text under 16,000 characters.'**
+  String get largeDoc;
+
+  /// No description provided for @emptyDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'No readable text. Try another page or paste text.'**
+  String get emptyDoc;
+
+  /// No description provided for @highlights.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get highlights;
+
+  /// No description provided for @keyLines.
+  ///
+  /// In en, this message translates to:
+  /// **'From the document'**
+  String get keyLines;
+
+  /// No description provided for @actionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible next steps'**
+  String get actionsFound;
+
+  /// No description provided for @figures.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates and numbers'**
+  String get figures;
+
+  /// No description provided for @editDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review original'**
+  String get editDoc;
+
+  /// No description provided for @explainNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain with local AI'**
+  String get explainNow;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In simple words'**
+  String get aiTitle;
+
+  /// No description provided for @aiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses selected lines on this device. AI can make mistakes. Check the original.'**
+  String get aiHint;
+
+  /// No description provided for @noAI.
+  ///
+  /// In en, this message translates to:
+  /// **'Install a compatible local model to get an explanation. Highlights work without one.'**
+  String get noAI;
+
+  /// No description provided for @aiError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t run this model. Try a smaller trusted chat model on a 64-bit device.'**
+  String get aiError;
+
+  /// No description provided for @thinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing an explanation…'**
+  String get thinking;
+
+  /// No description provided for @stopAI.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopAI;
+
+  /// No description provided for @copyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy highlights'**
+  String get copyResults;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @sourceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected lines from this page. Check the original for full details.'**
+  String get sourceOnly;
 }
 
 class _AppLocalizationsDelegate

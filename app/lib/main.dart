@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'device.dart';
 import 'doctor.dart';
+import 'document_page.dart';
 import 'l10n/app_localizations.dart';
 import 'theme.dart';
 import 'model_page.dart';
@@ -105,6 +106,7 @@ class _HelpmateState extends State<Helpmate> {
             ] else if (step == 1)
               _DeviceCard(measure: widget.measure, rules: rules)
             else ...[
+              _DocumentCard(onOpen: () => open(const DocumentPage())),
               Tile(
                 icon: Icons.memory_rounded,
                 title: t.models,
@@ -123,7 +125,6 @@ class _HelpmateState extends State<Helpmate> {
                 child: Text(t.tools, style: sub),
               ),
               for (final (icon, title, color) in [
-                (Icons.description_outlined, t.paper, mint),
                 (Icons.mic_none_rounded, t.speak, const Color(0xffffca88)),
                 (Icons.edit_outlined, t.write, lilac),
               ])
@@ -237,6 +238,81 @@ class _DeviceCardState extends State<_DeviceCard> {
           ],
         );
       },
+    );
+  }
+}
+
+class _DocumentCard extends StatelessWidget {
+  const _DocumentCard({required this.onOpen});
+  final VoidCallback onOpen;
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    return Semantics(
+      button: true,
+      container: true,
+      child: Material(
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(24),
+        child: Ink(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xffbcffe3), mint, Color(0xff67d2e0)],
+            ),
+          ),
+          child: InkWell(
+            onTap: onOpen,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 6,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.document_scanner_outlined,
+                        color: ink,
+                        size: 30,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          t.offline,
+                          style: const TextStyle(
+                            color: ink,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const CircleAvatar(
+                        backgroundColor: ink,
+                        foregroundColor: mint,
+                        child: Icon(Icons.arrow_outward_rounded),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    t.paper,
+                    style: const TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 25,
+                      letterSpacing: -.6,
+                    ),
+                  ),
+                  Text(
+                    t.paperHint,
+                    style: const TextStyle(color: ink, fontSize: 16),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
