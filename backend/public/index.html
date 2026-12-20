@@ -1,1 +1,27 @@
-Helpmate optional account service
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helpmate | Offline document reader and letter writer</title>
+<meta name="description" content="Read PDFs, listen to text and draft letters in Helpmate for Android and Windows. Review privacy, terms and device account deletion.">
+<link rel="stylesheet" href="/site.css"><script src="/delete.js" defer></script></head>
+<body><main><header>HELPMATE &nbsp; / &nbsp; ANDROID + WINDOWS</header>
+<h1>Read a notice.<br>Write a reply.</h1>
+<p>Open a PDF, check the text, listen with an installed voice or draft a letter. The offline tools are free and work without an account.</p>
+<nav><a href="https://github.com/thegreatkashif/helpmate/releases">Testing releases</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#delete">Delete account</a></nav>
+<section id="privacy"><h2>Privacy policy</h2>
+<p>Effective 20 December 2026 · Helpmate open-source project</p>
+<p>Documents, letters and model prompts are processed locally. The account service does not receive them. Dictation needs microphone permission. Speech and file selection use device services, which have their own privacy settings. An optional model download contacts Hugging Face and its delivery providers. Saved exports remain wherever you put them.</p>
+<p>Creating a device account sends a random credential to Netlify over HTTPS. We store its hash and signup date to count registrations. Separately, if you enable activity reporting, we keep the latest UTC activity date for usage counts. Turn it off online to remove the date. The app does not use advertising identifiers. This site sets no advertising or analytics cookies.</p>
+<p>Hosting providers process network metadata including IP addresses for delivery, logs and abuse prevention, potentially outside your country. Records remain until deleted. Aggregate statistics remain after deletion. Keep your recovery key private. It grants control of your account. There is no email lookup.</p>
+<p>For privacy questions and requests, use the <a href="https://github.com/thegreatkashif/helpmate/security/policy">project contact instructions</a>. Never post keys, personal data or documents publicly.</p></section>
+<section id="delete"><h2>Delete your Helpmate account</h2>
+<p>In the app open Device account → Delete device account. Without the app, use your saved recovery key below. This permanently removes the registration and activity date. It does not remove local files or anonymous totals. Clear old credentials on any other device.</p>
+<form><label for="key">Recovery key (64 lowercase hexadecimal characters)</label>
+<input type="password" required autocomplete="off" id="key" maxlength="64" pattern="[a-f0-9]{64}">
+<label><input type="checkbox" required> I understand deletion is permanent.</label>
+<button type="submit" disabled>Delete device account</button>
+<p role="status"></p></form></section>
+<section id="terms"><h2>Terms of use</h2>
+<p>Use Helpmate only with material you have permission to process. Check names, deadlines and amounts against the original. Recognition and generated text can be inaccurate. This testing version offers no paid subscription. Do not abuse the service or access anyone else's account.</p>
+<p>Source code is available under <a href="https://github.com/thegreatkashif/helpmate/blob/main/LICENSE">Apache-2.0</a>. Third-party software and models retain their own licenses. The software is provided as is, subject to rights that cannot be excluded by law.</p></section>
+</main></body></html>

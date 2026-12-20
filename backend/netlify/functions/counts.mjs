@@ -19,6 +19,8 @@ export default async function counts(){
      }));
    }
  }
- await getStore('daily-counts').setJSON(new Date(now).toISOString().slice(0,10),result);
+ const date=new Date(now).toISOString().slice(0,10);
+ await getStore("counts-backup").setJSON(date,result);
+ await getStore('daily-counts').setJSON(date,result);
  console.log(JSON.stringify(result));
 }
