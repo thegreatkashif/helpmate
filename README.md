@@ -2,6 +2,12 @@
 
 A free offline helper for documents, voice and writing. Built with Flutter for Android and Windows.
 
+## Voice and privacy
+
+Open the voice tool or tap **Read aloud** after reviewing a document. Choose playback speed or dictate with installed speech packs. Android dictation requires Android 12+ with an on-device recognizer. Windows needs a compatible local recognizer and voice. Microphone permission is needed for dictation. PDF text is extracted directly when available. Verify scans carefully, especially amounts and dates.
+
+[Optional device accounts and activity reporting](docs/accounts.md) are independent of Free access.
+
 ## Explain a paper
 
 1. Choose English or Hindi, continue to home and tap **Explain a paper**. Try the library notice, paste text or open a local file.
