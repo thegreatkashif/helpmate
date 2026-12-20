@@ -1,6 +1,6 @@
 # Android launch runbook
 
-0.6 is a test release. The default build has no checkout. A GitHub release is separate from Play distribution.
+1.0 is the first stable offline release. The default build has no checkout. A GitHub release is separate from Play distribution.
 
 ## Build and monitor
 

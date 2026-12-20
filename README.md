@@ -2,6 +2,8 @@
 
 A free offline helper for documents, voice and writing. Built with Flutter for Android and Windows.
 
+**[Get Helpmate 1.0 for Android and Windows](https://github.com/thegreatkashif/helpmate/releases/tag/v1.0.0)** · The first stable offline release. Public checkout is disabled.
+
 [Privacy, terms and device account deletion](https://helpmate-accounts-k19.netlify.app/) · [Testing and Play release guide](docs/launch.md)
 
 ## Voice and privacy
