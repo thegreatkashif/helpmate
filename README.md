@@ -15,7 +15,13 @@ Open the voice tool or tap **Read aloud** after reviewing a document. Choose pla
 3. Correct any recognition mistakes. **Show highlights** groups selected original lines, possible actions and numbers. Review the full source before acting.
 4. **Explain with local AI** uses a compatible installed GGUF chat model to pick a key line. Helpmate simplifies common phrases in English and Hindi and keeps the document's language. Without a model, basic explanations and highlights still work. This is a short reading aid, not a translation or a complete summary.
 
-Documents stay on your device. The app keeps corrections while you switch pages in the reader. Closing it clears the session. Copying highlights puts them on your system clipboard. Speak and Write are future tools.
+Documents stay on your device. The app keeps corrections while you switch pages in the reader. Closing it clears the session. Copying highlights puts them on your system clipboard. **Speak** opens the offline voice tool.
+
+## Write a letter
+
+Open **Write** and choose English or Hindi and a leave, request, complaint, or custom letter. Add the recipient, your name, and the facts you want included. Review and edit the draft, then **Copy letter** or **Save as text (.txt)**. Choose a local folder if you want the exported file to stay on-device.
+
+This uses built-in templates, not an AI model. It does not translate your details, invent dates, upload text, require an account, or save a draft automatically. Copying sends the text to the system clipboard. Closing the tool clears unsaved text.
 
 ## Free forever
 

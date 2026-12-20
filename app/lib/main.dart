@@ -6,6 +6,7 @@ import 'device.dart';
 import 'doctor.dart';
 import 'document_page.dart';
 import 'l10n/app_localizations.dart';
+import 'letter_page.dart';
 import 'theme.dart';
 import 'speech_page.dart';
 import 'model_page.dart';
@@ -121,6 +122,13 @@ class _HelpmateState extends State<Helpmate> {
                 onTap: () => open(const SpeechPage()),
               ),
               Tile(
+                icon: Icons.edit_outlined,
+                title: t.write,
+                note: t.letterHint,
+                tint: lilac,
+                onTap: () => open(const LetterPage()),
+              ),
+              Tile(
                 icon: Icons.memory_rounded,
                 title: t.models,
                 note: t.manage,
@@ -139,14 +147,6 @@ class _HelpmateState extends State<Helpmate> {
                 note: '',
                 onTap: () => open(const AccountPage()),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Text(t.tools, style: sub),
-              ),
-              for (final (icon, title, color) in [
-                (Icons.edit_outlined, t.write, lilac),
-              ])
-                Tile(icon: icon, title: title, note: t.soon, tint: color),
             ],
             if (step < 2) ...[
               const SizedBox(height: 2),

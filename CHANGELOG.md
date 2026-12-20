@@ -4,6 +4,11 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-20
+
+- Draft a leave, request, complaint, or custom letter in English or Hindi without a model or network.
+- Review and edit the draft before copying it or saving it as a UTF-8 text file.
+
 ## [0.4.0] - 2026-12-20
 
 - Listen to text and dictate using supported local speech engines.
