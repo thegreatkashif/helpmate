@@ -1,3 +1,5 @@
+import 'play_test_store.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,6 +53,7 @@ class PlansPage extends StatelessWidget {
                 children: [
                   BrandBar(back: () => Navigator.pop(context)),
                   Heading(t.plans),
+                  if (PlayTestStore.enabled) const PlayTestControls(),
                   Text(t.freeNote, textAlign: TextAlign.center, style: strong),
                   Text(t.preview, style: sub, textAlign: TextAlign.center),
                   FutureBuilder(

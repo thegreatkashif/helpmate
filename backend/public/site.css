@@ -1,0 +1,10 @@
+:root{color-scheme:dark;background:#051920;color:#e1f5f3;font:112%/1.65 system-ui}
+main{max-width:42rem;margin:auto;padding:6vh 5vw}
+header,a,h2{color:#82f4cc}
+header{font-weight:700;letter-spacing:.08em;font-size:.8rem}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.03;letter-spacing:-.055em}
+section{border-top:1px solid #32525b;margin-top:3rem;padding-top:1rem}
+input,button{font:inherit;accent-color:#82f4cc}
+input[type=password],button{box-sizing:border-box;width:100%;padding:.8rem;border-radius:.8rem;margin:1rem 0}
+button{background:#82f4cc;color:#051920;font-weight:bold;cursor:pointer}
+:focus-visible{outline:3px solid #ffc784;outline-offset:4px}

@@ -57,10 +57,14 @@ String draftLetter({
       'Please look into this matter and let me know your response.',
     LetterTemplate.custom => '',
   };
+  final greeting = to.replaceFirst(
+    RegExp(r'^the\s+', caseSensitive: false),
+    '',
+  );
   return [
     'To: $to',
     'Subject: $title',
-    'Dear $to,\n\n$body',
+    'Dear $greeting,\n\n$body',
     if (closing.isNotEmpty) closing,
     'Sincerely,\n$from',
   ].join('\n\n');

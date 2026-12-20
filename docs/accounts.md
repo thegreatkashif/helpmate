@@ -1,6 +1,6 @@
 # Optional device accounts
 
-All local tools work without registering. Open **Device account** to create a device-bound account. Helpmate stores a random credential in platform secure storage. There is no email, password, cross-device login or recovery. Delete the account online before clearing app data or uninstalling. Otherwise a registration can remain indefinitely.
+All local tools work without registering. Open **Device account** to create a device-bound account. Helpmate stores a random credential in platform secure storage. There is no email or password. Save the recovery key privately in a password manager. Clear any old installation before restoring on another device. Anyone with the key controls the registration. If lost, there is no reset. Restore clears the latest activity date and starts with reporting off. The key is not rotated. A previous device can still report if left active. To delete, use the app or the [web deletion form](https://helpmate-accounts-k19.netlify.app/#delete) with your saved key. Otherwise a registration can remain indefinitely.
 
 The app sends that credential over HTTPS to the Helpmate Netlify project. The service stores its hash and UTC signup date. Hosting and abuse prevention can process IP addresses and request metadata. The account service receives no document, transcript, audio or model content.
 

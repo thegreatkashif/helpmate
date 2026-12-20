@@ -24,7 +24,7 @@ void main() {
       [
         'To: The Principal',
         'Subject: Leave request',
-        'Dear The Principal,\n\nI request leave for 23 and 24 December.\nMy roll number is 25.',
+        'Dear Principal,\n\nI request leave for 23 and 24 December.\nMy roll number is 25.',
         'Please consider my leave request.',
         'Sincerely,\nA. Khan',
       ].join('\n\n'),

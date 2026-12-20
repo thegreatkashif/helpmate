@@ -1,5 +1,8 @@
 name: Foundation
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 defaults:
@@ -17,7 +20,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - run: flutter pub get
+          flutter-version: "3.50.3"
+      - run: flutter pub get --enforce-lockfile
       - run: flutter analyze
       - run: flutter test --coverage
       - run: flutter build apk --debug
@@ -35,7 +39,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - run: flutter pub get
+          flutter-version: "3.50.3"
+      - run: flutter pub get --enforce-lockfile
       - run: flutter build windows
       - name: Verify real model installation on Windows for installer PRs
         if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'phase/2-')
@@ -45,3 +50,24 @@ jobs:
           name: Helpmate-Windows
           path: app/build/windows/x64/runner/Release/
           if-no-files-found: error
+  account-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - name: Reject tracked local credentials
+        run: |
+          cd ..
+          if git ls-files | grep -Ei '(^|/)(\.env[^/]*|key\.properties|google-services\.json)$|\.(jks|keystore|p12|pem|key)$'; then
+            echo 'Remove local credential files from Git.'
+            exit 1
+          fi

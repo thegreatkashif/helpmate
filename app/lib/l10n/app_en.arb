@@ -94,7 +94,7 @@
   "voiceError": "Install an offline voice for this language in system settings.",
   "micError": "Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer.",
   "account": "Device account",
-  "accountInfo": "Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Delete this account before uninstalling. It cannot be recovered or moved.",
+  "accountInfo": "Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Save your recovery key before uninstalling.",
   "registerDevice": "Create device account",
   "registered": "Device registered",
   "deleteDevice": "Delete device account",
@@ -129,5 +129,16 @@
   "letterSaved": "Text file saved.",
   "letterSaveError": "Could not save the letter. Choose another folder or copy the text.",
   "letterReplace": "Replace this draft?",
-  "letterReplaceNote": "Creating a new draft will replace edits you made to this one."
+  "letterReplaceNote": "Creating a new draft will replace edits you made to this one.",
+  "restoreKey": "Restore account",
+  "showKey": "Show recovery key",
+  "keyLabel": "Recovery key",
+  "invalidKey": "Enter exactly 64 lowercase letters a–f or digits.",
+  "keyWarning": "Keep this key in a password manager. Anyone with it can delete your account. Restoring turns reporting off here. Remove old app data on your previous device first.",
+  "privacyLink": "Privacy, terms and deletion",
+  "playWarning": "Play test only. Use a registered staging account and a test card. Never use a real payment method.",
+  "playError": "Unable to verify Plus. Check the test account or restore your purchase.",
+  "wordExport": "Save Word document",
+  "testPlus": "Test Plus on Google Play",
+  "restorePlus": "Restore purchase"
 }
