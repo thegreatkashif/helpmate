@@ -308,7 +308,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get account => 'डिवाइस खाता';
 
   @override
-  String get accountInfo => 'वैकल्पिक। बिना खाते भी सभी ऑफ़लाइन टूल चलते हैं। Netlify को एक रैंडम खाता कुंजी और आईपी मिलता है। पंजीकरण की तारीख सहेजी जाती है। ईमेल, दस्तावेज़ या आवाज़ नहीं भेजे जाते। ऐप हटाने से पहले खाता मिटाएँ। इसे वापस नहीं पा सकते।';
+  String get accountInfo => 'वैकल्पिक। बिना खाते भी सभी ऑफ़लाइन टूल चलते हैं। Netlify को एक रैंडम खाता कुंजी और आईपी मिलता है। पंजीकरण की तारीख सहेजी जाती है। ईमेल, दस्तावेज़ या आवाज़ नहीं भेजे जाते। ऐप हटाने से पहले रिकवरी कुंजी सहेजें।';
 
   @override
   String get registerDevice => 'डिवाइस खाता बनाएँ';
@@ -414,4 +414,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get letterReplaceNote => 'नया मसौदा बनाने पर मौजूदा मसौदे में किए गए बदलाव हट जाएँगे।';
+
+  @override
+  String get restoreKey => 'खाता बहाल करें';
+
+  @override
+  String get showKey => 'रिकवरी कुंजी दिखाएँ';
+
+  @override
+  String get keyLabel => 'रिकवरी कुंजी';
+
+  @override
+  String get invalidKey => 'ठीक 64 अक्षर (a–f) या अंक डालें।';
+
+  @override
+  String get keyWarning => 'कुंजी पासवर्ड मैनेजर में रखें। इससे कोई भी आपका खाता मिटा सकता है। बहाली पर यहाँ रिपोर्टिंग बंद होगी। पहले पुराने डिवाइस से ऐप का डेटा हटाएँ।';
+
+  @override
+  String get privacyLink => 'गोपनीयता, शर्तें और खाता मिटाना';
 }

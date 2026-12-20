@@ -308,7 +308,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Device account';
 
   @override
-  String get accountInfo => 'Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Delete this account before uninstalling. It cannot be recovered or moved.';
+  String get accountInfo => 'Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Save your recovery key before uninstalling.';
 
   @override
   String get registerDevice => 'Create device account';
@@ -414,4 +414,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get letterReplaceNote => 'Creating a new draft will replace edits you made to this one.';
+
+  @override
+  String get restoreKey => 'Restore account';
+
+  @override
+  String get showKey => 'Show recovery key';
+
+  @override
+  String get keyLabel => 'Recovery key';
+
+  @override
+  String get invalidKey => 'Enter exactly 64 lowercase letters a–f or digits.';
+
+  @override
+  String get keyWarning => 'Keep this key in a password manager. Anyone with it can delete your account. Restoring turns reporting off here. Remove old app data on your previous device first.';
+
+  @override
+  String get privacyLink => 'Privacy, terms and deletion';
 }

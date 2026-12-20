@@ -665,7 +665,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountInfo.
   ///
   /// In en, this message translates to:
-  /// **'Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Delete this account before uninstalling. It cannot be recovered or moved.'**
+  /// **'Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Save your recovery key before uninstalling.'**
   String get accountInfo;
 
   /// No description provided for @registerDevice.
@@ -877,6 +877,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Creating a new draft will replace edits you made to this one.'**
   String get letterReplaceNote;
+
+  /// No description provided for @restoreKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore account'**
+  String get restoreKey;
+
+  /// No description provided for @showKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Show recovery key'**
+  String get showKey;
+
+  /// No description provided for @keyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery key'**
+  String get keyLabel;
+
+  /// No description provided for @invalidKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter exactly 64 lowercase letters a–f or digits.'**
+  String get invalidKey;
+
+  /// No description provided for @keyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this key in a password manager. Anyone with it can delete your account. Restoring turns reporting off here. Remove old app data on your previous device first.'**
+  String get keyWarning;
+
+  /// No description provided for @privacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy, terms and deletion'**
+  String get privacyLink;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

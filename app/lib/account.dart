@@ -10,7 +10,15 @@ import 'theme.dart';
 
 class Registration {
   static const storage = FlutterSecureStorage();
-  static const key = 'registration-v1';
+  static const staging = bool.fromEnvironment('HELPMATE_STAGING');
+  static const host = staging
+      ? 'helpmate-staging-k19.netlify.app'
+      : 'helpmate-accounts-k19.netlify.app';
+  static const key = staging ? 'registration-staging-v1' : 'registration-v1';
+  static bool validKey(String value) =>
+      RegExp(r'^[a-f0-9]{64}$').hasMatch(value);
+  static bool shouldReport(String state, String now) =>
+      RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(state) && state != now;
   static bool busy = false;
   static String get today =>
       DateTime.now().toUtc().toIso8601String().split('T').first;
@@ -19,12 +27,10 @@ class Registration {
     String secret, [
     String? activity,
   ]) async {
+    if (!validKey(secret)) throw const FormatException();
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
-      final req = await client.openUrl(
-        method,
-        Uri.https('helpmate-accounts-k19.netlify.app', '/account'),
-      );
+      final req = await client.openUrl(method, Uri.https(host, '/account'));
       req.followRedirects = false;
       req.headers.set('Authorization', 'Bearer $secret');
       if (activity != null) req.headers.set('X-Activity', activity);
@@ -37,12 +43,20 @@ class Registration {
     }
   }
 
-  static Future<void> update(String action) async {
+  static Future<void> update(String action, [String? recovery]) async {
     if (busy) throw StateError('busy');
     busy = true;
     try {
       final record = await storage.read(key: key);
       final fields = record?.split(':');
+      if (action == 'restore') {
+        if (record != null || recovery == null || !validKey(recovery)) {
+          throw const FormatException();
+        }
+        await request('POST', recovery, 'off');
+        await storage.write(key: key, value: '$recovery:off');
+        return;
+      }
       if (action == 'join') {
         if (record != null) return;
         final rng = Random.secure();
@@ -68,11 +82,11 @@ class Registration {
         await request('POST', token, 'off');
         await storage.write(key: key, value: '$token:off');
       } else if (action == 'on' ||
-          (action == 'launch' &&
-              fields.last != 'off' &&
-              fields.last != 'pending' &&
-              fields.last != 'clearing' &&
-              fields.last != today)) {
+          (action == 'launch' && shouldReport(fields.last, today))) {
+        if (action == 'on') {
+          // A timeout can follow a committed write. Keep opt-out available.
+          await storage.write(key: key, value: '$token:enabling');
+        }
         await request('POST', token, 'on');
         await storage.write(key: key, value: '$token:$today');
       }
@@ -105,13 +119,13 @@ class _AccountPageState extends State<AccountPage> {
     refresh();
   }
 
-  Future<void> refresh([String? action]) async {
+  Future<void> refresh([String? action, String? recovery]) async {
     setState(() {
       loading = true;
       failed = false;
     });
     try {
-      if (action != null) await Registration.update(action);
+      if (action != null) await Registration.update(action, recovery);
     } catch (_) {
       failed = true;
     }
@@ -124,6 +138,74 @@ class _AccountPageState extends State<AccountPage> {
       unavailable = true;
     }
     if (mounted) setState(() => loading = false);
+  }
+
+  Future<void> recoveryDialog(bool restore) async {
+    final t = AppLocalizations.of(context)!;
+    String? saved;
+    if (!restore) {
+      try {
+        saved = (await Registration.storage.read(key: Registration.key))
+            ?.split(':')
+            .first;
+        if (saved == null || !Registration.validKey(saved)) {
+          throw const FormatException();
+        }
+      } catch (_) {
+        if (mounted) setState(() => failed = true);
+        return;
+      }
+    }
+    if (!mounted) return;
+    final form = GlobalKey<FormState>();
+    var value = '';
+    final submitted = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(restore ? t.restoreKey : t.showKey),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(t.keyWarning),
+            const SizedBox(height: 16),
+            if (restore)
+              Form(
+                key: form,
+                child: TextFormField(
+                  obscureText: true,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  maxLength: 64,
+                  decoration: InputDecoration(
+                    labelText: t.keyLabel,
+                    errorMaxLines: 3,
+                  ),
+                  validator: (s) =>
+                      Registration.validKey(s ?? '') ? null : t.invalidKey,
+                  onChanged: (s) => value = s,
+                ),
+              )
+            else
+              SelectableText(saved!),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(t.cancel),
+          ),
+          if (restore)
+            FilledButton(
+              onPressed: () {
+                if (form.currentState!.validate()) Navigator.pop(ctx, true);
+              },
+              child: Text(t.restoreKey),
+            ),
+        ],
+      ),
+    );
+    if (mounted && submitted == true) await refresh('restore', value);
   }
 
   @override
@@ -139,6 +221,10 @@ class _AccountPageState extends State<AccountPage> {
           const Icon(Icons.shield_outlined, color: mint, size: 58),
           Heading(t.account),
           Text(t.accountInfo, style: sub),
+          SelectableText(
+            '${t.privacyLink}\nhttps://${Registration.host}/',
+            style: sub,
+          ),
         ],
       ),
       body: Column(
@@ -149,7 +235,15 @@ class _AccountPageState extends State<AccountPage> {
           if (loading)
             const LinearProgressIndicator()
           else ...[
-            if (failed || unavailable) Text(t.accountError),
+            if (failed || unavailable)
+              Semantics(liveRegion: true, child: Text(t.accountError)),
+            if (unavailable)
+              OutlinedButton(onPressed: () => refresh(), child: Text(t.retry)),
+            if (!unavailable && state == null)
+              OutlinedButton(
+                onPressed: () => recoveryDialog(true),
+                child: Text(t.restoreKey),
+              ),
             if (!unavailable) ...[
               if (!enrolled)
                 FilledButton(
@@ -158,6 +252,10 @@ class _AccountPageState extends State<AccountPage> {
                 )
               else ...[
                 Text(t.registered, style: strong),
+                OutlinedButton(
+                  onPressed: () => recoveryDialog(false),
+                  child: Text(t.showKey),
+                ),
                 SwitchListTile(
                   title: Text(t.report),
                   subtitle: Text(t.reportInfo),
