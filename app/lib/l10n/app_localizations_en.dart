@@ -327,4 +327,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountError => 'Could not sync. Check connectivity and secure storage, then retry.';
+
+  @override
+  String get letterHint => 'Draft a letter without a model or internet.';
+
+  @override
+  String get letterLanguage => 'Letter language';
+
+  @override
+  String get letterTemplate => 'Letter type';
+
+  @override
+  String get letterLeave => 'Leave application';
+
+  @override
+  String get letterRequest => 'Request letter';
+
+  @override
+  String get letterComplaint => 'Complaint letter';
+
+  @override
+  String get letterCustom => 'Custom letter';
+
+  @override
+  String get letterRecipient => 'Recipient name or role';
+
+  @override
+  String get letterSender => 'Your name';
+
+  @override
+  String get letterSubject => 'Subject';
+
+  @override
+  String get letterDetails => 'Details to include';
+
+  @override
+  String get letterLeaveHint => 'Enter the leave dates and the reason you want to share.';
+
+  @override
+  String get letterRequestHint => 'Say what you need and why.';
+
+  @override
+  String get letterComplaintHint => 'Describe what happened and what would resolve it.';
+
+  @override
+  String get letterCustomHint => 'Write the main message in your own words.';
+
+  @override
+  String get letterRequired => 'This field is required.';
+
+  @override
+  String get letterGenerate => 'Create draft';
+
+  @override
+  String get letterKeep => 'Return to current draft';
+
+  @override
+  String get letterReview => 'Check names, dates and details. Copy or save before closing; drafts aren’t saved automatically.';
+
+  @override
+  String get letterDraft => 'Editable draft';
+
+  @override
+  String get letterCopy => 'Copy letter';
+
+  @override
+  String get letterSave => 'Save as text (.txt)';
+
+  @override
+  String get letterEditDetails => 'Edit details';
+
+  @override
+  String get letterCopied => 'Letter copied to the clipboard.';
+
+  @override
+  String get letterCopyError => 'Could not copy the letter.';
+
+  @override
+  String get letterSaved => 'Text file saved.';
+
+  @override
+  String get letterSaveError => 'Could not save the letter. Choose another folder or copy the text.';
+
+  @override
+  String get letterReplace => 'Replace this draft?';
+
+  @override
+  String get letterReplaceNote => 'Creating a new draft will replace edits you made to this one.';
 }

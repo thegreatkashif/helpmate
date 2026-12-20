@@ -327,4 +327,91 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get accountError => 'सिंक नहीं हुआ। इंटरनेट और सुरक्षित स्टोरेज जाँचें और फिर प्रयास करें।';
+
+  @override
+  String get letterHint => 'बिना मॉडल या इंटरनेट के पत्र का मसौदा बनाएँ।';
+
+  @override
+  String get letterLanguage => 'पत्र की भाषा';
+
+  @override
+  String get letterTemplate => 'पत्र का प्रकार';
+
+  @override
+  String get letterLeave => 'अवकाश आवेदन';
+
+  @override
+  String get letterRequest => 'अनुरोध पत्र';
+
+  @override
+  String get letterComplaint => 'शिकायत पत्र';
+
+  @override
+  String get letterCustom => 'अन्य पत्र';
+
+  @override
+  String get letterRecipient => 'प्राप्तकर्ता का नाम या पद';
+
+  @override
+  String get letterSender => 'आपका नाम';
+
+  @override
+  String get letterSubject => 'विषय';
+
+  @override
+  String get letterDetails => 'पत्र में शामिल करने वाली बातें';
+
+  @override
+  String get letterLeaveHint => 'अवकाश की तारीखें और वह कारण लिखें जिसे आप बताना चाहते हैं।';
+
+  @override
+  String get letterRequestHint => 'बताएँ कि आपको क्या चाहिए और क्यों।';
+
+  @override
+  String get letterComplaintHint => 'बताएँ कि क्या हुआ और आप क्या समाधान चाहते हैं।';
+
+  @override
+  String get letterCustomHint => 'अपनी मुख्य बात अपने शब्दों में लिखें।';
+
+  @override
+  String get letterRequired => 'यह जानकारी भरना ज़रूरी है।';
+
+  @override
+  String get letterGenerate => 'मसौदा बनाएँ';
+
+  @override
+  String get letterKeep => 'मौजूदा मसौदे पर लौटें';
+
+  @override
+  String get letterReview => 'नाम, तारीखें और विवरण जाँचें। बंद करने से पहले कॉपी या सेव करें; मसौदा अपने-आप सेव नहीं होता।';
+
+  @override
+  String get letterDraft => 'संपादन योग्य मसौदा';
+
+  @override
+  String get letterCopy => 'पत्र कॉपी करें';
+
+  @override
+  String get letterSave => 'टेक्स्ट (.txt) के रूप में सेव करें';
+
+  @override
+  String get letterEditDetails => 'विवरण बदलें';
+
+  @override
+  String get letterCopied => 'पत्र क्लिपबोर्ड पर कॉपी हो गया।';
+
+  @override
+  String get letterCopyError => 'पत्र कॉपी नहीं हो सका।';
+
+  @override
+  String get letterSaved => 'टेक्स्ट फ़ाइल सेव हो गई।';
+
+  @override
+  String get letterSaveError => 'पत्र सेव नहीं हो सका। दूसरा फ़ोल्डर चुनें या टेक्स्ट कॉपी करें।';
+
+  @override
+  String get letterReplace => 'यह मसौदा बदलें?';
+
+  @override
+  String get letterReplaceNote => 'नया मसौदा बनाने पर मौजूदा मसौदे में किए गए बदलाव हट जाएँगे।';
 }

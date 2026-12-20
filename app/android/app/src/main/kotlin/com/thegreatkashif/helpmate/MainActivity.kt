@@ -11,12 +11,14 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var pending: MethodChannel.Result? = null
+    private val letterExport = LetterExport(this)
     private var stream: InputStream? = null
     private var selected: android.net.Uri? = null
     override fun configureFlutterEngine(engine: FlutterEngine) {
         super.configureFlutterEngine(engine)
         configurePicker(engine)
         configureDocuments(engine)
+        letterExport.attach(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger, "helpmate/device")
             .setMethodCallHandler { call, result ->
                 if (call.method == "offlineSpeech") {
@@ -85,6 +87,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (letterExport.complete(requestCode, resultCode, data)) return
         if (requestCode != 4907) {
             super.onActivityResult(requestCode, resultCode, data)
             return
@@ -115,6 +118,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        letterExport.cancel()
         runCatching { stream?.close() }
         super.onDestroy()
     }

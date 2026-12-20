@@ -703,6 +703,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not sync. Check connectivity and secure storage, then retry.'**
   String get accountError;
+
+  /// No description provided for @letterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a letter without a model or internet.'**
+  String get letterHint;
+
+  /// No description provided for @letterLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter language'**
+  String get letterLanguage;
+
+  /// No description provided for @letterTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter type'**
+  String get letterTemplate;
+
+  /// No description provided for @letterLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave application'**
+  String get letterLeave;
+
+  /// No description provided for @letterRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request letter'**
+  String get letterRequest;
+
+  /// No description provided for @letterComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint letter'**
+  String get letterComplaint;
+
+  /// No description provided for @letterCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom letter'**
+  String get letterCustom;
+
+  /// No description provided for @letterRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient name or role'**
+  String get letterRecipient;
+
+  /// No description provided for @letterSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get letterSender;
+
+  /// No description provided for @letterSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get letterSubject;
+
+  /// No description provided for @letterDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details to include'**
+  String get letterDetails;
+
+  /// No description provided for @letterLeaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the leave dates and the reason you want to share.'**
+  String get letterLeaveHint;
+
+  /// No description provided for @letterRequestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you need and why.'**
+  String get letterRequestHint;
+
+  /// No description provided for @letterComplaintHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what happened and what would resolve it.'**
+  String get letterComplaintHint;
+
+  /// No description provided for @letterCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the main message in your own words.'**
+  String get letterCustomHint;
+
+  /// No description provided for @letterRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get letterRequired;
+
+  /// No description provided for @letterGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create draft'**
+  String get letterGenerate;
+
+  /// No description provided for @letterKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to current draft'**
+  String get letterKeep;
+
+  /// No description provided for @letterReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check names, dates and details. Copy or save before closing; drafts aren’t saved automatically.'**
+  String get letterReview;
+
+  /// No description provided for @letterDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Editable draft'**
+  String get letterDraft;
+
+  /// No description provided for @letterCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy letter'**
+  String get letterCopy;
+
+  /// No description provided for @letterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as text (.txt)'**
+  String get letterSave;
+
+  /// No description provided for @letterEditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get letterEditDetails;
+
+  /// No description provided for @letterCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter copied to the clipboard.'**
+  String get letterCopied;
+
+  /// No description provided for @letterCopyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy the letter.'**
+  String get letterCopyError;
+
+  /// No description provided for @letterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Text file saved.'**
+  String get letterSaved;
+
+  /// No description provided for @letterSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the letter. Choose another folder or copy the text.'**
+  String get letterSaveError;
+
+  /// No description provided for @letterReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this draft?'**
+  String get letterReplace;
+
+  /// No description provided for @letterReplaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating a new draft will replace edits you made to this one.'**
+  String get letterReplaceNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
