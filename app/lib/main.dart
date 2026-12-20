@@ -1,3 +1,5 @@
+import 'play_test_store.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -16,6 +18,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const Helpmate());
   Registration.launch();
+  PlayTestStore.start();
 }
 
 class Helpmate extends StatefulWidget {

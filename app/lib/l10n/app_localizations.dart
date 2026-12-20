@@ -913,6 +913,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy, terms and deletion'**
   String get privacyLink;
+
+  /// No description provided for @playWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Play test only. Use a registered staging account and a test card. Never use a real payment method.'**
+  String get playWarning;
+
+  /// No description provided for @playError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to verify Plus. Check the test account or restore your purchase.'**
+  String get playError;
+
+  /// No description provided for @wordExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Word document'**
+  String get wordExport;
+
+  /// No description provided for @testPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Plus on Google Play'**
+  String get testPlus;
+
+  /// No description provided for @restorePlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get restorePlus;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

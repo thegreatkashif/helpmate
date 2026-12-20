@@ -1,3 +1,6 @@
+import 'word_export.dart';
+import 'play_test_store.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -113,13 +116,20 @@ class _LetterPageState extends State<LetterPage> {
     }
   }
 
-  Future<void> save() async {
+  Future<void> save({bool word = false}) async {
     final success = t.letterSaved;
     final failure = t.letterSaveError;
     final text = draft.text;
     setState(() => saving = true);
     try {
-      if (await widget.saveText(text)) notify(success);
+      if (word) {
+        await PlayTestStore.verify(PlayTestStore.receipt!);
+        final saved = await const MethodChannel('helpmate/letter')
+            .invokeMethod<bool>('saveWord', wordLetter(text));
+        if (saved == true) notify(success);
+      } else if (await widget.saveText(text)) {
+        notify(success);
+      }
     } catch (_) {
       notify(failure);
     } finally {
@@ -275,6 +285,11 @@ class _LetterPageState extends State<LetterPage> {
                 icon: const Icon(Icons.save_alt_outlined),
                 label: Text(t.letterSave),
               ),
+              if (PlayTestStore.enabled && PlayTestStore.receipt != null)
+                OutlinedButton(
+                  onPressed: enabled ? () => save(word: true) : null,
+                  child: Text(t.wordExport),
+                ),
             ],
           );
         },

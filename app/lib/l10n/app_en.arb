@@ -135,5 +135,10 @@
   "keyLabel": "Recovery key",
   "invalidKey": "Enter exactly 64 lowercase letters a–f or digits.",
   "keyWarning": "Keep this key in a password manager. Anyone with it can delete your account. Restoring turns reporting off here. Remove old app data on your previous device first.",
-  "privacyLink": "Privacy, terms and deletion"
+  "privacyLink": "Privacy, terms and deletion",
+  "playWarning": "Play test only. Use a registered staging account and a test card. Never use a real payment method.",
+  "playError": "Unable to verify Plus. Check the test account or restore your purchase.",
+  "wordExport": "Save Word document",
+  "testPlus": "Test Plus on Google Play",
+  "restorePlus": "Restore purchase"
 }

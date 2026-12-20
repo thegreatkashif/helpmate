@@ -432,4 +432,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyLink => 'Privacy, terms and deletion';
+
+  @override
+  String get playWarning => 'Play test only. Use a registered staging account and a test card. Never use a real payment method.';
+
+  @override
+  String get playError => 'Unable to verify Plus. Check the test account or restore your purchase.';
+
+  @override
+  String get wordExport => 'Save Word document';
+
+  @override
+  String get testPlus => 'Test Plus on Google Play';
+
+  @override
+  String get restorePlus => 'Restore purchase';
 }

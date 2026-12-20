@@ -432,4 +432,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacyLink => 'गोपनीयता, शर्तें और खाता मिटाना';
+
+  @override
+  String get playWarning => 'सिर्फ़ परीक्षण के लिए। स्टेजिंग खाते और टेस्ट कार्ड का उपयोग करें। असली भुगतान न करें।';
+
+  @override
+  String get playError => 'प्लस की पुष्टि नहीं हुई। टेस्ट खाता जाँचें या खरीद बहाल करें।';
+
+  @override
+  String get wordExport => 'वर्ड दस्तावेज़ सहेजें';
+
+  @override
+  String get testPlus => 'Google Play पर प्लस जाँचें';
+
+  @override
+  String get restorePlus => 'खरीद बहाल करें';
 }

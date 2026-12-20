@@ -20,7 +20,7 @@ internal class LetterExport(private val activity: Activity) {
             .setMethodCallHandler { call, result ->
                 val bytes = call.arguments as? ByteArray
                 when {
-                    call.method != "saveText" -> result.notImplemented()
+                    call.method != "saveText" && call.method != "saveWord" -> result.notImplemented()
                     pending != null -> result.error("busy", null, null)
                     bytes == null || bytes.isEmpty() || bytes.size > MAX_BYTES ->
                         result.error("invalid", null, null)
@@ -29,9 +29,10 @@ internal class LetterExport(private val activity: Activity) {
                         try {
                             activity.startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                                 addCategory(Intent.CATEGORY_OPENABLE)
-                                type = "text/plain"
+                                val word = call.method == "saveWord"
+                                type = if (word) "application/vnd.openxmlformats-officedocument.wordprocessingml.document" else "text/plain"
                                 putExtra(Intent.EXTRA_LOCAL_ONLY, true)
-                                putExtra(Intent.EXTRA_TITLE, "helpmate-letter.txt")
+                                putExtra(Intent.EXTRA_TITLE, if (word) "helpmate-letter.docx" else "helpmate-letter.txt")
                             }, REQUEST_CODE)
                         } catch (_: Exception) {
                             pending = null
