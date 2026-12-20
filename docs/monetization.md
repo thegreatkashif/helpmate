@@ -4,7 +4,7 @@ The core stays open source under Apache-2.0 forever. Free has no trial period or
 
 Only optional services that cost money to run or add convenience can be paid. For example, people can pay for encrypted sync or a formatted Word document while keeping local files and simple exports free. Early model access must never make a released on-device model exclusive to subscribers.
 
-The [plans preview](tiers.md) uses local data. There is no billing. Optional [device accounts](accounts.md) are separate from plans.
+The [plans preview](tiers.md) uses local data. Public checkout is disabled. See the [internal Play testing guide](launch.md). Optional [device accounts](accounts.md) are separate from plans.
 
 ## Phase 6 (v0.9.x) checklist for future work
 

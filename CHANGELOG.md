@@ -4,6 +4,12 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [0.6.0-beta.1] - 2026-12-20
+
+- Add device recovery, a public deletion page, staging isolation and consent checks.
+- Add internal Play license testing with server verification and Word export. Public checkout stays off.
+- Improve letter greetings and add backend tests, monitoring and dependency checks.
+
 ## [0.5.0] - 2026-12-20
 
 - Draft a leave, request, complaint, or custom letter in English or Hindi without a model or network.

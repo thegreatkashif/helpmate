@@ -2,6 +2,8 @@
 
 A free offline helper for documents, voice and writing. Built with Flutter for Android and Windows.
 
+[Privacy, terms and device account deletion](https://helpmate-accounts-k19.netlify.app/) · [Testing and Play release guide](docs/launch.md)
+
 ## Voice and privacy
 
 Open the voice tool or tap **Read aloud** after reviewing a document. Choose playback speed or dictate with installed speech packs. Android dictation requires Android 12+ with an on-device recognizer. Windows needs a compatible local recognizer and voice. Microphone permission is needed for dictation. PDF text is extracted directly when available. Verify scans carefully, especially amounts and dates.
