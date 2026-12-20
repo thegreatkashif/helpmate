@@ -1,0 +1,16 @@
+name: Account service availability
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check policy and unauthenticated response
+        run: |
+          base=https://helpmate-accounts-k19.netlify.app
+          curl -fsS --max-time 15 "$base/" | grep -F 'Privacy policy'
+          test "$(curl -sS --max-time 15 -X POST -o /dev/null -w '%{http_code}' "$base/account")" = 401
