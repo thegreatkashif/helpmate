@@ -106,6 +106,9 @@ void main() {
     await tap(tester, find.text('टेक्स्ट (.txt) के रूप में सेव करें'));
     expect(copied, edited);
     expect(saved, edited);
+    expect(find.text('टेक्स्ट फ़ाइल सेव हो गई।'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await tap(tester, find.text('विवरण बदलें'));
     await tap(tester, find.text('मसौदा बनाएँ'));
     expect(find.text('यह मसौदा बदलें?'), findsOneWidget);
