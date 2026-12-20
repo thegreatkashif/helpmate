@@ -66,6 +66,8 @@ private fun decodePhoto(data: ByteArray): Bitmap {
     BitmapFactory.decodeByteArray(data, 0, data.size, options)
     require(options.outWidth in 1..32768 && options.outHeight in 1..32768)
     options.inJustDecodeBounds = false
+    // BitmapFactory treats zero as one, but the sampling calculation divides by it.
+    options.inSampleSize = 1
     while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > 2560)
         options.inSampleSize *= 2
     val photo = requireNotNull(BitmapFactory.decodeByteArray(data, 0, data.size, options))
