@@ -84,5 +84,21 @@
   "stopAI": "Stop",
   "copyResults": "Copy highlights",
   "copied": "Copied",
-  "sourceOnly": "Selected lines from this page. Check the original for full details."
+  "sourceOnly": "Selected lines from this page. Check the original for full details.",
+  "speechHint": "Dictate or listen with installed offline voices",
+  "speechText": "Type or paste text, or tap Dictate",
+  "listening": "Listening…",
+  "playing": "Reading aloud…",
+  "readAloud": "Read aloud",
+  "dictate": "Dictate",
+  "voiceError": "Install an offline voice for this language in system settings.",
+  "micError": "Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer.",
+  "account": "Device account",
+  "accountInfo": "Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Delete this account before uninstalling. It cannot be recovered or moved.",
+  "registerDevice": "Create device account",
+  "registered": "Device registered",
+  "deleteDevice": "Delete device account",
+  "report": "Share activity date",
+  "reportInfo": "Send today’s date now and on app launch once per UTC day to count active accounts. Turning this off removes the last date when online. Past totals remain.",
+  "accountError": "Could not sync. Check connectivity and secure storage, then retry."
 }

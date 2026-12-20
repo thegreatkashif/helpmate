@@ -62,8 +62,7 @@ import 'app_localizations_hi.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hi'),
+    Locale('hi')
   ];
 
   /// No description provided for @welcome.
@@ -610,10 +607,105 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selected lines from this page. Check the original for full details.'**
   String get sourceOnly;
+
+  /// No description provided for @speechHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate or listen with installed offline voices'**
+  String get speechHint;
+
+  /// No description provided for @speechText.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste text, or tap Dictate'**
+  String get speechText;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get listening;
+
+  /// No description provided for @playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading aloud…'**
+  String get playing;
+
+  /// No description provided for @readAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get readAloud;
+
+  /// No description provided for @dictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictate;
+
+  /// No description provided for @voiceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Install an offline voice for this language in system settings.'**
+  String get voiceError;
+
+  /// No description provided for @micError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer.'**
+  String get micError;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Device account'**
+  String get account;
+
+  /// No description provided for @accountInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Delete this account before uninstalling. It cannot be recovered or moved.'**
+  String get accountInfo;
+
+  /// No description provided for @registerDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create device account'**
+  String get registerDevice;
+
+  /// No description provided for @registered.
+  ///
+  /// In en, this message translates to:
+  /// **'Device registered'**
+  String get registered;
+
+  /// No description provided for @deleteDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete device account'**
+  String get deleteDevice;
+
+  /// No description provided for @report.
+  ///
+  /// In en, this message translates to:
+  /// **'Share activity date'**
+  String get report;
+
+  /// No description provided for @reportInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send today’s date now and on app launch once per UTC day to count active accounts. Turning this off removes the last date when online. Past totals remain.'**
+  String get reportInfo;
+
+  /// No description provided for @accountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sync. Check connectivity and secure storage, then retry.'**
+  String get accountError;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -622,26 +714,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hi':
-      return AppLocalizationsHi();
+    case 'en': return AppLocalizationsEn();
+    case 'hi': return AppLocalizationsHi();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

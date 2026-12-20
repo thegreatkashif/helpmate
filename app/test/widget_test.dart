@@ -52,7 +52,7 @@ void main() {
           await tap(hindi ? 'होम पर जाएँ' : 'Go to home');
           expect(
             find.text(hindi ? 'जल्द आ रहा है' : 'Coming soon'),
-            findsNWidgets(2),
+            findsOneWidget,
           );
           for (final label
               in hindi

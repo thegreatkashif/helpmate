@@ -4,6 +4,12 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-20
+
+- Listen to text and dictate using supported local speech engines.
+- Extract embedded PDF text and retry weak Android scans with sparse layout detection.
+- Add optional device accounts with separate activity consent and deletion.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added

@@ -1,15 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'account.dart';
 import 'device.dart';
 import 'doctor.dart';
 import 'document_page.dart';
 import 'l10n/app_localizations.dart';
 import 'theme.dart';
+import 'speech_page.dart';
 import 'model_page.dart';
 import 'plans.dart';
 
-void main() => runApp(const Helpmate());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const Helpmate());
+  Registration.launch();
+}
 
 class Helpmate extends StatefulWidget {
   const Helpmate({super.key, this.catalog, this.measure = readDevice});
@@ -108,6 +114,13 @@ class _HelpmateState extends State<Helpmate> {
             else ...[
               _DocumentCard(onOpen: () => open(const DocumentPage())),
               Tile(
+                icon: Icons.graphic_eq_rounded,
+                title: t.speak,
+                note: t.speechHint,
+                tint: lilac,
+                onTap: () => open(const SpeechPage()),
+              ),
+              Tile(
                 icon: Icons.memory_rounded,
                 title: t.models,
                 note: t.manage,
@@ -120,12 +133,17 @@ class _HelpmateState extends State<Helpmate> {
                 tint: lilac,
                 onTap: () => open(const PlansPage()),
               ),
+              Tile(
+                icon: Icons.person_outline,
+                title: t.account,
+                note: '',
+                onTap: () => open(const AccountPage()),
+              ),
               Padding(
                 padding: const EdgeInsets.only(top: 10),
                 child: Text(t.tools, style: sub),
               ),
               for (final (icon, title, color) in [
-                (Icons.mic_none_rounded, t.speak, const Color(0xffffca88)),
                 (Icons.edit_outlined, t.write, lilac),
               ])
                 Tile(icon: icon, title: title, note: t.soon, tint: color),

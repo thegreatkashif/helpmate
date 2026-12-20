@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -25,8 +24,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get check => 'डिवाइस की जाँच हो रही है…';
 
   @override
-  String get unknown =>
-      'डिवाइस की जानकारी नहीं मिली। आप फिर भी Helpmate देख सकते हैं।';
+  String get unknown => 'डिवाइस की जानकारी नहीं मिली। आप फिर भी Helpmate देख सकते हैं।';
 
   @override
   String get space => 'सबसे छोटे मॉडल के लिए भी और खाली जगह चाहिए।';
@@ -70,8 +68,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get models => 'स्थानीय मॉडल';
 
   @override
-  String get importHint =>
-      'दस्तावेज़ समझाने के लिए भरोसेमंद GGUF मॉडल इंस्टॉल करें। छोटे मॉडल कुछ बातें छोड़ सकते हैं।';
+  String get importHint => 'दस्तावेज़ समझाने के लिए भरोसेमंद GGUF मॉडल इंस्टॉल करें। छोटे मॉडल कुछ बातें छोड़ सकते हैं।';
 
   @override
   String get chooseFile => 'GGUF फ़ाइल चुनें';
@@ -86,12 +83,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get badFile => 'फ़ाइल अधूरी है या इसका GGUF हेडर समर्थित नहीं है।';
 
   @override
-  String get lowSpace =>
-      'फ़ाइल के अलावा 256 MiB जगह खाली करें और फिर कोशिश करें।';
+  String get lowSpace => 'फ़ाइल के अलावा 256 MiB जगह खाली करें और फिर कोशिश करें।';
 
   @override
-  String get mismatch =>
-      'चेकसम मेल नहीं खाता। मूल फ़ाइल और प्रकाशक का हैश जाँचें।';
+  String get mismatch => 'चेकसम मेल नहीं खाता। मूल फ़ाइल और प्रकाशक का हैश जाँचें।';
 
   @override
   String get fileError => 'फ़ाइल या स्टोरेज उपलब्ध नहीं है। फिर कोशिश करें।';
@@ -100,8 +95,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get removeCopy => 'कॉपी हटाएँ';
 
   @override
-  String get removePrompt =>
-      'Helpmate से मॉडल हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
+  String get removePrompt => 'Helpmate से मॉडल हटाएँ? मूल फ़ाइल सुरक्षित रहेगी।';
 
   @override
   String get cancel => 'रद्द करें';
@@ -122,15 +116,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get downloadAction => 'डाउनलोड और इंस्टॉल करें';
 
   @override
-  String get downloadPrompt =>
-      'Hugging Face से SmolLM2 135M Instruct (Q4_K_M) डाउनलोड करें? इसमें 105.5 MB डेटा लगेगा। Helpmate मॉडल सहेजने से पहले SHA-256 जाँचेगा।';
+  String get downloadPrompt => 'Hugging Face से SmolLM2 135M Instruct (Q4_K_M) डाउनलोड करें? इसमें 105.5 MB डेटा लगेगा। Helpmate मॉडल सहेजने से पहले SHA-256 जाँचेगा।';
 
   @override
   String get offlineFile => 'या भरोसेमंद GGUF v2 या v3 फ़ाइल ऑफ़लाइन चुनें';
 
   @override
-  String get downloadError =>
-      'डाउनलोड विफल रहा। इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।';
+  String get downloadError => 'डाउनलोड विफल रहा। इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।';
 
   @override
   String get details => 'डिवाइस की जानकारी';
@@ -151,15 +143,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get forever => 'हमेशा मुफ़्त';
 
   @override
-  String get freeNote =>
-      'ऑफ़लाइन असीमित इस्तेमाल। डिवाइस पर सभी एआई सुविधाएँ मुफ़्त रहेंगी।';
+  String get freeNote => 'ऑफ़लाइन असीमित इस्तेमाल। डिवाइस पर सभी एआई सुविधाएँ मुफ़्त रहेंगी।';
 
   @override
   String get currentPlan => 'वर्तमान प्लान';
 
   @override
-  String get preview =>
-      'ये प्रस्तावित सुविधाएँ और अनुमानित कीमतें हैं। सशुल्क प्लान अभी उपलब्ध नहीं हैं।';
+  String get preview => 'ये प्रस्तावित सुविधाएँ और अनुमानित कीमतें हैं। सशुल्क प्लान अभी उपलब्ध नहीं हैं।';
 
   @override
   String foreverPrice(Object price) {
@@ -187,12 +177,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get plusNote =>
-      'बैकअप रखें और डिवाइस सिंक करें। टेम्पलेट से एक्सपोर्ट करें और ईमेल सहायता पाएँ।';
+  String get plusNote => 'बैकअप रखें और डिवाइस सिंक करें। टेम्पलेट से एक्सपोर्ट करें और ईमेल सहायता पाएँ।';
 
   @override
-  String get proNote =>
-      'टीम के साथ कई दस्तावेज़ों पर काम करें। क्लाउड एआई आपकी अनुमति तक बंद रहेगा।';
+  String get proNote => 'टीम के साथ कई दस्तावेज़ों पर काम करें। क्लाउड एआई आपकी अनुमति तक बंद रहेगा।';
 
   @override
   String get paperHint => 'फ़ोटो, PDF या टेक्स्ट पढ़ें';
@@ -213,15 +201,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get example => 'उदाहरण देखें';
 
   @override
-  String get sampleText =>
-      'पुस्तकालय की सूचना\nआपका कार्ड 30 जून को समाप्त होगा। कृपया 25 जून तक अपना पहचान पत्र काउंटर पर जमा करें। नवीनीकरण शुल्क ₹50 है।';
+  String get sampleText => 'पुस्तकालय की सूचना\nआपका कार्ड 30 जून को समाप्त होगा। कृपया 25 जून तक अपना पहचान पत्र काउंटर पर जमा करें। नवीनीकरण शुल्क ₹50 है।';
 
   @override
   String get clearDoc => 'दस्तावेज़ हटाएँ';
 
   @override
-  String get review =>
-      'आगे बढ़ने से पहले टेक्स्ट जाँचें। स्कैन में शब्द या अंक छूट सकते हैं।';
+  String get review => 'आगे बढ़ने से पहले टेक्स्ट जाँचें। स्कैन में शब्द या अंक छूट सकते हैं।';
 
   @override
   String get readNow => 'मुख्य बातें देखें';
@@ -241,16 +227,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nextPage => 'अगला पेज';
 
   @override
-  String get readError =>
-      'फ़ाइल नहीं पढ़ पाए। बिना पासवर्ड वाली PDF, साफ़ फ़ोटो या टेक्स्ट आज़माएँ।';
+  String get readError => 'फ़ाइल नहीं पढ़ पाए। बिना पासवर्ड वाली PDF, साफ़ फ़ोटो या टेक्स्ट आज़माएँ।';
 
   @override
-  String get largeDoc =>
-      '12 MB तक की फ़ाइल और 16,000 अक्षरों तक का पेज या टेक्स्ट चुनें।';
+  String get largeDoc => '12 MB तक की फ़ाइल और 16,000 अक्षरों तक का पेज या टेक्स्ट चुनें।';
 
   @override
-  String get emptyDoc =>
-      'टेक्स्ट नहीं मिला। दूसरा पेज आज़माएँ या टेक्स्ट पेस्ट करें।';
+  String get emptyDoc => 'टेक्स्ट नहीं मिला। दूसरा पेज आज़माएँ या टेक्स्ट पेस्ट करें।';
 
   @override
   String get highlights => 'एक नज़र में';
@@ -274,16 +257,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aiTitle => 'सरल शब्दों में';
 
   @override
-  String get aiHint =>
-      'एआई एक मुख्य पंक्ति चुनता है। कुछ वाक्यांश इसी डिवाइस पर सरल किए जाते हैं। मूल टेक्स्ट जाँचें।';
+  String get aiHint => 'एआई एक मुख्य पंक्ति चुनता है। कुछ वाक्यांश इसी डिवाइस पर सरल किए जाते हैं। मूल टेक्स्ट जाँचें।';
 
   @override
-  String get noAI =>
-      'सरल विवरण दिखाया गया है। एआई से मुख्य बात चुनने के लिए स्थानीय मॉडल इंस्टॉल करें।';
+  String get noAI => 'सरल विवरण दिखाया गया है। एआई से मुख्य बात चुनने के लिए स्थानीय मॉडल इंस्टॉल करें।';
 
   @override
-  String get aiError =>
-      'सरल विवरण दिखाया गया है। 64-बिट डिवाइस पर छोटा चैट मॉडल आज़माएँ।';
+  String get aiError => 'सरल विवरण दिखाया गया है। 64-बिट डिवाइस पर छोटा चैट मॉडल आज़माएँ।';
 
   @override
   String get thinking => 'समझा रहे हैं…';
@@ -298,6 +278,53 @@ class AppLocalizationsHi extends AppLocalizations {
   String get copied => 'कॉपी हो गया';
 
   @override
-  String get sourceOnly =>
-      'इस पेज की चुनी हुई पंक्तियाँ। पूरी जानकारी के लिए मूल टेक्स्ट जाँचें।';
+  String get sourceOnly => 'इस पेज की चुनी हुई पंक्तियाँ। पूरी जानकारी के लिए मूल टेक्स्ट जाँचें।';
+
+  @override
+  String get speechHint => 'बिना इंटरनेट बोलें या सुनें';
+
+  @override
+  String get speechText => 'टेक्स्ट लिखें, पेस्ट करें या बोलें';
+
+  @override
+  String get listening => 'सुन रहे हैं…';
+
+  @override
+  String get playing => 'पढ़ रहे हैं…';
+
+  @override
+  String get readAloud => 'सुनें';
+
+  @override
+  String get dictate => 'बोलकर लिखें';
+
+  @override
+  String get voiceError => 'सेटिंग में इस भाषा की ऑफ़लाइन आवाज़ इंस्टॉल करें।';
+
+  @override
+  String get micError => 'माइक की अनुमति और ऑफ़लाइन भाषा पैक जाँचें। बोलकर लिखने के लिए Android 12 या नया और स्थानीय पहचान सेवा चाहिए।';
+
+  @override
+  String get account => 'डिवाइस खाता';
+
+  @override
+  String get accountInfo => 'वैकल्पिक। बिना खाते भी सभी ऑफ़लाइन टूल चलते हैं। Netlify को एक रैंडम खाता कुंजी और आईपी मिलता है। पंजीकरण की तारीख सहेजी जाती है। ईमेल, दस्तावेज़ या आवाज़ नहीं भेजे जाते। ऐप हटाने से पहले खाता मिटाएँ। इसे वापस नहीं पा सकते।';
+
+  @override
+  String get registerDevice => 'डिवाइस खाता बनाएँ';
+
+  @override
+  String get registered => 'डिवाइस पंजीकृत है';
+
+  @override
+  String get deleteDevice => 'डिवाइस खाता मिटाएँ';
+
+  @override
+  String get report => 'सक्रियता की तारीख साझा करें';
+
+  @override
+  String get reportInfo => 'सक्रिय खाते गिनने के लिए आज और फिर ऐप खोलने पर दिन में एक बार तारीख भेजें। बंद करने पर ऑनलाइन होने पर आखिरी तारीख हटती है। पुराने कुल आँकड़े रहते हैं।';
+
+  @override
+  String get accountError => 'सिंक नहीं हुआ। इंटरनेट और सुरक्षित स्टोरेज जाँचें और फिर प्रयास करें।';
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -25,8 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get check => 'Checking your device…';
 
   @override
-  String get unknown =>
-      'We couldn\'t measure this device. You can still explore Helpmate.';
+  String get unknown => 'We couldn\'t measure this device. You can still explore Helpmate.';
 
   @override
   String get space => 'More free space is needed for even the smallest model.';
@@ -70,8 +68,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get models => 'Local model';
 
   @override
-  String get importHint =>
-      'Install a trusted GGUF model for optional document explanations. Smaller models may miss details.';
+  String get importHint => 'Install a trusted GGUF model for optional document explanations. Smaller models may miss details.';
 
   @override
   String get chooseFile => 'Choose GGUF file';
@@ -83,16 +80,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hashHint => 'Use the 64-character checksum from the publisher.';
 
   @override
-  String get badFile =>
-      'This file is incomplete or has an unsupported GGUF header.';
+  String get badFile => 'This file is incomplete or has an unsupported GGUF header.';
 
   @override
-  String get lowSpace =>
-      'Free up space for the file plus 256 MiB, then try again.';
+  String get lowSpace => 'Free up space for the file plus 256 MiB, then try again.';
 
   @override
-  String get mismatch =>
-      'Checksum mismatch. Check the original file and publisher hash.';
+  String get mismatch => 'Checksum mismatch. Check the original file and publisher hash.';
 
   @override
   String get fileError => 'Could not access the file or storage. Try again.';
@@ -101,8 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removeCopy => 'Remove copy';
 
   @override
-  String get removePrompt =>
-      'Remove this model from Helpmate? Any original file stays in place.';
+  String get removePrompt => 'Remove this model from Helpmate? Any original file stays in place.';
 
   @override
   String get cancel => 'Cancel';
@@ -123,15 +116,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadAction => 'Download and install';
 
   @override
-  String get downloadPrompt =>
-      'Download SmolLM2 135M Instruct (Q4_K_M) from Hugging Face? This uses 105.5 MB of data. Helpmate checks the SHA-256 before saving the model.';
+  String get downloadPrompt => 'Download SmolLM2 135M Instruct (Q4_K_M) from Hugging Face? This uses 105.5 MB of data. Helpmate checks the SHA-256 before saving the model.';
 
   @override
   String get offlineFile => 'Or import a trusted GGUF v2 or v3 file offline';
 
   @override
-  String get downloadError =>
-      'Download failed. Check your connection and retry.';
+  String get downloadError => 'Download failed. Check your connection and retry.';
 
   @override
   String get details => 'Device details';
@@ -158,8 +149,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentPlan => 'Current plan';
 
   @override
-  String get preview =>
-      'Planned features • Prices are estimates. Paid plans are not available yet.';
+  String get preview => 'Planned features • Prices are estimates. Paid plans are not available yet.';
 
   @override
   String foreverPrice(Object price) {
@@ -187,12 +177,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get plusNote =>
-      'Keep a backup and sync between devices. Export with templates and get email support.';
+  String get plusNote => 'Keep a backup and sync between devices. Export with templates and get email support.';
 
   @override
-  String get proNote =>
-      'Work on batches with your team. Optional cloud AI stays off until you choose it.';
+  String get proNote => 'Work on batches with your team. Optional cloud AI stays off until you choose it.';
 
   @override
   String get paperHint => 'Read a photo, PDF or text';
@@ -204,8 +192,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openDoc => 'Open a document';
 
   @override
-  String get formats =>
-      'PDF, JPG or PNG up to 12 MB · TXT up to 16,000 characters';
+  String get formats => 'PDF, JPG or PNG up to 12 MB · TXT up to 16,000 characters';
 
   @override
   String get pasteHint => 'Or type or paste your text here…';
@@ -214,15 +201,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get example => 'Try a sample';
 
   @override
-  String get sampleText =>
-      'Library renewal notice\nYour library card expires on 30 June. Please bring your ID to the front desk by 25 June. The renewal fee is ₹50.';
+  String get sampleText => 'Library renewal notice\nYour library card expires on 30 June. Please bring your ID to the front desk by 25 June. The renewal fee is ₹50.';
 
   @override
   String get clearDoc => 'Clear document';
 
   @override
-  String get review =>
-      'Check the text before continuing. Scans can miss words or numbers.';
+  String get review => 'Check the text before continuing. Scans can miss words or numbers.';
 
   @override
   String get readNow => 'Show highlights';
@@ -242,12 +227,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextPage => 'Next page';
 
   @override
-  String get readError =>
-      'Couldn’t read this file. Try an unlocked PDF, a clearer image or paste text.';
+  String get readError => 'Couldn’t read this file. Try an unlocked PDF, a clearer image or paste text.';
 
   @override
-  String get largeDoc =>
-      'Choose a file up to 12 MB and a page or text under 16,000 characters.';
+  String get largeDoc => 'Choose a file up to 12 MB and a page or text under 16,000 characters.';
 
   @override
   String get emptyDoc => 'No readable text. Try another page or paste text.';
@@ -274,16 +257,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiTitle => 'In simple words';
 
   @override
-  String get aiHint =>
-      'AI picks a key line. Common phrases are simplified on this device. Check the original.';
+  String get aiHint => 'AI picks a key line. Common phrases are simplified on this device. Check the original.';
 
   @override
-  String get noAI =>
-      'Basic explanation shown. Install a local model to pick the main point with AI.';
+  String get noAI => 'Basic explanation shown. Install a local model to pick the main point with AI.';
 
   @override
-  String get aiError =>
-      'Showing a basic explanation. Try a smaller chat model on a 64-bit device.';
+  String get aiError => 'Showing a basic explanation. Try a smaller chat model on a 64-bit device.';
 
   @override
   String get thinking => 'Preparing an explanation…';
@@ -298,6 +278,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copied => 'Copied';
 
   @override
-  String get sourceOnly =>
-      'Selected lines from this page. Check the original for full details.';
+  String get sourceOnly => 'Selected lines from this page. Check the original for full details.';
+
+  @override
+  String get speechHint => 'Dictate or listen with installed offline voices';
+
+  @override
+  String get speechText => 'Type or paste text, or tap Dictate';
+
+  @override
+  String get listening => 'Listening…';
+
+  @override
+  String get playing => 'Reading aloud…';
+
+  @override
+  String get readAloud => 'Read aloud';
+
+  @override
+  String get dictate => 'Dictate';
+
+  @override
+  String get voiceError => 'Install an offline voice for this language in system settings.';
+
+  @override
+  String get micError => 'Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer.';
+
+  @override
+  String get account => 'Device account';
+
+  @override
+  String get accountInfo => 'Optional. All offline tools work without signing up. Registration sends a random device account key and stores your signup date on Netlify. The host receives your IP. No email, documents, transcripts or audio are sent. Delete this account before uninstalling. It cannot be recovered or moved.';
+
+  @override
+  String get registerDevice => 'Create device account';
+
+  @override
+  String get registered => 'Device registered';
+
+  @override
+  String get deleteDevice => 'Delete device account';
+
+  @override
+  String get report => 'Share activity date';
+
+  @override
+  String get reportInfo => 'Send today’s date now and on app launch once per UTC day to count active accounts. Turning this off removes the last date when online. Past totals remain.';
+
+  @override
+  String get accountError => 'Could not sync. Check connectivity and secure storage, then retry.';
 }
