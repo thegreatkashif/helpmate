@@ -300,4 +300,29 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get sourceOnly =>
       'इस पेज की चुनी हुई पंक्तियाँ। पूरी जानकारी के लिए मूल टेक्स्ट जाँचें।';
+
+  @override
+  String get speechHint => 'बिना इंटरनेट बोलें या सुनें';
+
+  @override
+  String get speechText => 'टेक्स्ट लिखें, पेस्ट करें या बोलें';
+
+  @override
+  String get listening => 'सुन रहे हैं…';
+
+  @override
+  String get playing => 'पढ़ रहे हैं…';
+
+  @override
+  String get readAloud => 'सुनें';
+
+  @override
+  String get dictate => 'बोलकर लिखें';
+
+  @override
+  String get voiceError => 'सेटिंग में इस भाषा की ऑफ़लाइन आवाज़ इंस्टॉल करें।';
+
+  @override
+  String get micError =>
+      'माइक की अनुमति और ऑफ़लाइन भाषा पैक जाँचें। बोलकर लिखने के लिए Android 12 या नया और स्थानीय पहचान सेवा चाहिए।';
 }

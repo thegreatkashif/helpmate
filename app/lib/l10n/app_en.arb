@@ -84,5 +84,13 @@
   "stopAI": "Stop",
   "copyResults": "Copy highlights",
   "copied": "Copied",
-  "sourceOnly": "Selected lines from this page. Check the original for full details."
+  "sourceOnly": "Selected lines from this page. Check the original for full details.",
+  "speechHint": "Dictate or listen with installed offline voices",
+  "speechText": "Type or paste text, or tap Dictate",
+  "listening": "Listening…",
+  "playing": "Reading aloud…",
+  "readAloud": "Read aloud",
+  "dictate": "Dictate",
+  "voiceError": "Install an offline voice for this language in system settings.",
+  "micError": "Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer."
 }

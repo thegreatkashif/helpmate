@@ -19,6 +19,10 @@ class MainActivity : FlutterActivity() {
         configureDocuments(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger, "helpmate/device")
             .setMethodCallHandler { call, result ->
+                if (call.method == "offlineSpeech") {
+                    result.success(Build.VERSION.SDK_INT >= 31 && android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(this))
+                    return@setMethodCallHandler
+                }
                 if (call.method != "profile") {
                     result.notImplemented()
                 } else {

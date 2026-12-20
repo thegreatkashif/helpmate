@@ -6,6 +6,7 @@ import 'doctor.dart';
 import 'document_page.dart';
 import 'l10n/app_localizations.dart';
 import 'theme.dart';
+import 'speech_page.dart';
 import 'model_page.dart';
 import 'plans.dart';
 
@@ -108,6 +109,13 @@ class _HelpmateState extends State<Helpmate> {
             else ...[
               _DocumentCard(onOpen: () => open(const DocumentPage())),
               Tile(
+                icon: Icons.graphic_eq_rounded,
+                title: t.speak,
+                note: t.speechHint,
+                tint: lilac,
+                onTap: () => open(const SpeechPage()),
+              ),
+              Tile(
                 icon: Icons.memory_rounded,
                 title: t.models,
                 note: t.manage,
@@ -125,7 +133,6 @@ class _HelpmateState extends State<Helpmate> {
                 child: Text(t.tools, style: sub),
               ),
               for (final (icon, title, color) in [
-                (Icons.mic_none_rounded, t.speak, const Color(0xffffca88)),
                 (Icons.edit_outlined, t.write, lilac),
               ])
                 Tile(icon: icon, title: title, note: t.soon, tint: color),

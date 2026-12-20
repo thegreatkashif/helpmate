@@ -300,4 +300,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sourceOnly =>
       'Selected lines from this page. Check the original for full details.';
+
+  @override
+  String get speechHint => 'Dictate or listen with installed offline voices';
+
+  @override
+  String get speechText => 'Type or paste text, or tap Dictate';
+
+  @override
+  String get listening => 'Listening…';
+
+  @override
+  String get playing => 'Reading aloud…';
+
+  @override
+  String get readAloud => 'Read aloud';
+
+  @override
+  String get dictate => 'Dictate';
+
+  @override
+  String get voiceError =>
+      'Install an offline voice for this language in system settings.';
+
+  @override
+  String get micError =>
+      'Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer.';
 }

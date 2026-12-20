@@ -13,6 +13,7 @@ import 'l10n/app_localizations.dart';
 import 'model_page.dart';
 import 'model_store.dart';
 import 'theme.dart';
+import 'speech_page.dart';
 
 class DocumentPage extends StatefulWidget {
   const DocumentPage({
@@ -467,6 +468,17 @@ class _LocalExplanationState extends State<_LocalExplanation> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
         children: [
+          if (answer.isNotEmpty)
+            OutlinedButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => SpeechPage(initial: answer),
+                ),
+              ),
+              icon: const Icon(Icons.volume_up),
+              label: Text(t.readAloud),
+            ),
           if (answer.isNotEmpty)
             SelectableText(
               answer,

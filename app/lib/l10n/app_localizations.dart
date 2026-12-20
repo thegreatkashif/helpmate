@@ -610,6 +610,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selected lines from this page. Check the original for full details.'**
   String get sourceOnly;
+
+  /// No description provided for @speechHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate or listen with installed offline voices'**
+  String get speechHint;
+
+  /// No description provided for @speechText.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste text, or tap Dictate'**
+  String get speechText;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get listening;
+
+  /// No description provided for @playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading aloud…'**
+  String get playing;
+
+  /// No description provided for @readAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get readAloud;
+
+  /// No description provided for @dictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictate;
+
+  /// No description provided for @voiceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Install an offline voice for this language in system settings.'**
+  String get voiceError;
+
+  /// No description provided for @micError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check microphone access and offline speech packs. Android dictation requires Android 12 or later and an on-device recognizer.'**
+  String get micError;
 }
 
 class _AppLocalizationsDelegate
