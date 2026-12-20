@@ -272,6 +272,16 @@ class _DocumentPageState extends State<DocumentPage> {
               spacing: 16,
               children: [
                 Text(t.review, style: sub),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => SpeechPage(initial: value.text),
+                    ),
+                  ),
+                  icon: const Icon(Icons.volume_up),
+                  label: Text(t.readAloud),
+                ),
                 FilledButton.icon(
                   onPressed: () {
                     if (value.text.length > maxCharacters) {

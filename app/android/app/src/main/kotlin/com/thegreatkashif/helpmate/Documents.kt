@@ -95,7 +95,16 @@ private fun MainActivity.recognize(bitmap: Bitmap, hindi: Boolean): String {
     try {
         check(api.init(root.absolutePath, if (hindi) "hin+eng" else "eng+hin"))
         api.setImage(bitmap)
-        return api.getUTF8Text().orEmpty()
+        val original = api.getUTF8Text().orEmpty()
+        val confidence = api.meanConfidence()
+        if (original.isNotBlank() && confidence >= 70) return original
+        // Retry weak layouts such as receipts and separated form fields.
+        api.pageSegMode = TessBaseAPI.PageSegMode.PSM_SPARSE_TEXT
+        api.setImage(bitmap)
+        val sparse = api.getUTF8Text().orEmpty()
+        return if (sparse.isNotBlank() && (original.isBlank() ||
+            api.meanConfidence() > confidence && sparse.length >= original.length / 2))
+            sparse else original
     } finally {
         api.recycle()
     }

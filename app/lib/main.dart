@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'account.dart';
 import 'device.dart';
 import 'doctor.dart';
 import 'document_page.dart';
@@ -10,7 +11,11 @@ import 'speech_page.dart';
 import 'model_page.dart';
 import 'plans.dart';
 
-void main() => runApp(const Helpmate());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const Helpmate());
+  Registration.launch();
+}
 
 class Helpmate extends StatefulWidget {
   const Helpmate({super.key, this.catalog, this.measure = readDevice});
@@ -127,6 +132,12 @@ class _HelpmateState extends State<Helpmate> {
                 note: t.forever,
                 tint: lilac,
                 onTap: () => open(const PlansPage()),
+              ),
+              Tile(
+                icon: Icons.person_outline,
+                title: t.account,
+                note: '',
+                onTap: () => open(const AccountPage()),
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 10),
