@@ -6,6 +6,32 @@ A free offline helper for documents, voice and writing. Built with Flutter for A
 
 [Privacy, terms and device account deletion](https://helpmate-accounts-k19.netlify.app/) · [Testing and Play release guide](docs/launch.md)
 
+## Install and try the first release
+
+Open the [v1.0.0 release](https://github.com/thegreatkashif/helpmate/releases/tag/v1.0.0) and expand **Assets**.
+
+- **Android:** download `Helpmate-1.0.0-test.apk`. This is a development-signed test build, not a Play Store installation. If Android asks for permission to install from the browser or file manager, grant it only to install this trusted download, then turn that permission off again. An existing installation signed with a different key may need to be removed first; export anything you want to keep before uninstalling.
+- **Windows:** download `Helpmate-Windows-v1.0.0.zip`, extract the entire archive into a folder, and launch `helpmate.exe` from that folder. Keep the accompanying files together.
+- **Play developers:** `helpmate-unsigned.aab` is an unsigned upload bundle, not an APK you can install on a phone. Follow the [Play testing and signing guide](docs/launch.md) before attempting a store upload.
+
+### Quick offline acceptance test
+
+After installing, disconnect Wi-Fi and mobile data (or Ethernet on Windows). Use this fictional notice; do not use a real student's personal information in a test report.
+
+```text
+Library notice
+Submit your application by 24 December.
+Fee: ₹100.
+Bring your student ID.
+```
+
+1. Open **Explain a paper**; paste the notice, or try a photo of it where OCR is available. Check that the extracted text preserves the deadline, amount and ID requirement.
+2. Select **Show highlights** and compare the result with the original. No internet connection, account or model download is required for basic highlights.
+3. Open **Write**, draft a leave letter, edit the details and save a text copy. Open that file and confirm that it contains the edited letter.
+4. If a local voice is installed, try **Read aloud**. Record whether you hear the correct language; if the OS lacks a compatible local voice, mark the check as blocked instead of passing it.
+
+Report a reproducible problem in [GitHub Issues](https://github.com/thegreatkashif/helpmate/issues) with platform, OS version, Helpmate version, steps, expected/actual result and whether the device was offline. Attach only synthetic or redacted examples. These checks are a suggested test procedure, not a claim that every device has passed.
+
 ## Voice and privacy
 
 Open the voice tool or tap **Read aloud** after reviewing a document. Choose playback speed or dictate with installed speech packs. Android dictation requires Android 12+ with an on-device recognizer. Windows needs a compatible local recognizer and voice. Microphone permission is needed for dictation. PDF text is extracted directly when available. Verify scans carefully, especially amounts and dates.
