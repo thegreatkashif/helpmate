@@ -28,7 +28,7 @@ jobs:
         run: |
           set -eu
           variant=unsigned
-          if [[ -n "$KEYSTORE_BASE64" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" && -n "$STORE_PASSWORD" ]]; then
+          if [[ "$GITHUB_REF_NAME" != v2.0.0 && -n "$KEYSTORE_BASE64" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" && -n "$STORE_PASSWORD" ]]; then
             export STORE_FILE="$RUNNER_TEMP/upload.jks"
             trap 'rm -f "$STORE_FILE"' EXIT
             printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$STORE_FILE"
