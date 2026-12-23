@@ -1,3 +1,4 @@
+import 'studio.dart';
 import 'play_test_store.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -130,6 +131,12 @@ class _HelpmateState extends State<Helpmate> {
                 note: t.letterHint,
                 tint: lilac,
                 onTap: () => open(const LetterPage()),
+              ),
+              Tile(
+                icon: Icons.auto_fix_high_rounded,
+                title: t.studio,
+                note: t.studioHint,
+                onTap: () => open(const Studio()),
               ),
               Tile(
                 icon: Icons.memory_rounded,

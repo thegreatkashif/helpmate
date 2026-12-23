@@ -1,3 +1,5 @@
+import 'studio.dart';
+
 import 'dart:ffi' show Abi;
 import 'dart:io';
 
@@ -271,6 +273,16 @@ class _DocumentPageState extends State<DocumentPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 16,
               children: [
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => Studio(initial: value.text),
+                    ),
+                  ),
+                  icon: const Icon(Icons.auto_fix_high_rounded),
+                  label: Text(t.openStudio),
+                ),
                 Text(t.review, style: sub),
                 OutlinedButton.icon(
                   onPressed: () => Navigator.push(

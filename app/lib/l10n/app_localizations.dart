@@ -943,6 +943,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore purchase'**
   String get restorePlus;
+
+  /// No description provided for @studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Text studio'**
+  String get studio;
+
+  /// No description provided for @studioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean spacing, listen and export a PDF.'**
+  String get studioHint;
+
+  /// No description provided for @studioInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Work on a copy. Save or copy before leaving. Text stays on this device unless you share it.'**
+  String get studioInfo;
+
+  /// No description provided for @studioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste text'**
+  String get studioLabel;
+
+  /// No description provided for @words.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get words;
+
+  /// No description provided for @clean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean spacing'**
+  String get clean;
+
+  /// No description provided for @undoClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo cleanup'**
+  String get undoClean;
+
+  /// No description provided for @copyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get copyText;
+
+  /// No description provided for @pdfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF'**
+  String get pdfSave;
+
+  /// No description provided for @pdfDone.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved.'**
+  String get pdfDone;
+
+  /// No description provided for @copiedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text copied.'**
+  String get copiedText;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export. Try a shorter document or another folder.'**
+  String get exportFailed;
+
+  /// No description provided for @openStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Open copy in Text studio'**
+  String get openStudio;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

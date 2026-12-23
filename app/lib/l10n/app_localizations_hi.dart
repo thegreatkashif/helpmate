@@ -447,4 +447,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restorePlus => 'खरीद बहाल करें';
+
+  @override
+  String get studio => 'टेक्स्ट स्टूडियो';
+
+  @override
+  String get studioHint => 'खाली जगह सुधारें, सुनें और PDF बनाएँ।';
+
+  @override
+  String get studioInfo => 'कॉपी में बदलाव करें। बाहर जाने से पहले सहेजें या कॉपी करें। साझा करने तक पाठ डिवाइस पर ही रहता है।';
+
+  @override
+  String get studioLabel => 'लिखें या पेस्ट करें';
+
+  @override
+  String get words => 'शब्द';
+
+  @override
+  String get clean => 'खाली जगह सुधारें';
+
+  @override
+  String get undoClean => 'बदलाव वापस लें';
+
+  @override
+  String get copyText => 'टेक्स्ट कॉपी करें';
+
+  @override
+  String get pdfSave => 'PDF सहेजें';
+
+  @override
+  String get pdfDone => 'PDF सहेजी गई।';
+
+  @override
+  String get copiedText => 'टेक्स्ट कॉपी हुआ।';
+
+  @override
+  String get exportFailed => 'निर्यात नहीं हुआ। छोटा दस्तावेज़ या दूसरा फ़ोल्डर चुनें।';
+
+  @override
+  String get openStudio => 'कॉपी टेक्स्ट स्टूडियो में खोलें';
 }
