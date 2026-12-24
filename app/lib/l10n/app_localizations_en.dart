@@ -486,4 +486,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openStudio => 'Open copy in Text studio';
+
+  @override
+  String get voiceShort => 'Talk or listen';
+
+  @override
+  String get writeShort => 'Draft a letter';
 }

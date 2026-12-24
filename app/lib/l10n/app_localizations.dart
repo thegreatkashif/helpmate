@@ -1021,6 +1021,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open copy in Text studio'**
   String get openStudio;
+
+  /// No description provided for @voiceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk or listen'**
+  String get voiceShort;
+
+  /// No description provided for @writeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a letter'**
+  String get writeShort;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

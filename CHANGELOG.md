@@ -4,6 +4,12 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-24
+
+- Return directly to the home screen in your preferred language after initial setup.
+- Make documents, speech, letters and Text studio easier to find with adaptive cards and clearer editor controls.
+- Keep Android unsigned and ship Windows setup and portable packages.
+
 ## [2.0.0] - 2026-12-23
 
 - Add Text studio with spacing cleanup, undo, word count, speech and free PDF export.

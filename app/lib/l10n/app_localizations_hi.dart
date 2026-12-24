@@ -486,4 +486,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get openStudio => 'कॉपी टेक्स्ट स्टूडियो में खोलें';
+
+  @override
+  String get voiceShort => 'बोलें या सुनें';
+
+  @override
+  String get writeShort => 'पत्र बनाएँ';
 }
