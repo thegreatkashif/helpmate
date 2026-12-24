@@ -26,6 +26,19 @@ final theme = ThemeData(
     outline: line,
   ),
   scaffoldBackgroundColor: ink,
+  inputDecorationTheme: InputDecorationTheme(
+    contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+    filled: true,
+    fillColor: surface,
+    enabledBorder: OutlineInputBorder(
+      borderSide: const BorderSide(color: line),
+      borderRadius: BorderRadius.circular(18),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderSide: const BorderSide(color: mint, width: 1.6),
+      borderRadius: BorderRadius.circular(18),
+    ),
+  ),
   filledButtonTheme: FilledButtonThemeData(
     style: FilledButton.styleFrom(
       shape: shape,
@@ -77,47 +90,56 @@ class AdaptivePage extends StatelessWidget {
   final Widget header, intro, body;
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-          final split = box.maxWidth >= 700 * scale.clamp(1, 1.55);
-          final pad = box.maxWidth < 360 ? 16.0 : 24.0;
-          final gap = box.maxHeight < 600 ? 14.0 : 26.0;
-          final content = split
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(child: intro),
-                    const SizedBox(width: 42),
-                    Expanded(child: body),
-                  ],
-                )
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: gap,
-                  children: [intro, body],
-                );
-          return SingleChildScrollView(
-            key: ValueKey(key),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.fromLTRB(pad, 10, pad, 20),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: split ? 1050 : 530,
-                  minHeight: (box.maxHeight - 30).clamp(0, double.infinity),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: gap,
-                  children: [header, content],
+    body: DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment(-.65, -1),
+          radius: 1.25,
+          colors: [Color(0xff103338), ink],
+        ),
+      ),
+      child: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+            final split = box.maxWidth >= 700 * scale.clamp(1, 1.55);
+            final pad = box.maxWidth < 360 ? 16.0 : 24.0;
+            final gap = box.maxHeight < 600 ? 14.0 : 26.0;
+            final content = split
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(child: intro),
+                      const SizedBox(width: 42),
+                      Expanded(child: body),
+                    ],
+                  )
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: gap,
+                    children: [intro, body],
+                  );
+            return SingleChildScrollView(
+              key: ValueKey(key),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.fromLTRB(pad, 10, pad, 20),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: split ? 1050 : 530,
+                    minHeight: (box.maxHeight - 30).clamp(0, double.infinity),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: gap,
+                    children: [header, content],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     ),
   );

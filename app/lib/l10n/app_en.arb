@@ -153,5 +153,7 @@
   "pdfDone": "PDF saved.",
   "copiedText": "Text copied.",
   "exportFailed": "Could not export. Try a shorter document or another folder.",
-  "openStudio": "Open copy in Text studio"
+  "openStudio": "Open copy in Text studio",
+  "voiceShort": "Talk or listen",
+  "writeShort": "Draft a letter"
 }

@@ -71,7 +71,18 @@ class _StudioState extends State<Studio> {
         mainAxisSize: MainAxisSize.min,
         spacing: 14,
         children: [
-          const Icon(Icons.auto_fix_high_rounded, color: mint, size: 52),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: mint.withValues(alpha: .11),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.auto_fix_high_rounded,
+              color: mint,
+              size: 32,
+            ),
+          ),
           Heading(t.studio),
           Text(t.studioInfo, textAlign: TextAlign.center, style: sub),
         ],
@@ -85,6 +96,7 @@ class _StudioState extends State<Studio> {
             controller: editor,
             readOnly: saving,
             maxLength: 16000,
+            style: const TextStyle(fontSize: 18, height: 1.55),
             minLines: 6,
             maxLines: 12,
             enableSuggestions: false,
@@ -110,18 +122,26 @@ class _StudioState extends State<Studio> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 10,
                 children: [
-                  Text('${t.words}  ${wordCount(value.text)}', style: strong),
+                  Text(
+                    '${t.words}  ${wordCount(value.text)}',
+                    style: strong.copyWith(color: mint, fontSize: 16),
+                  ),
                   Wrap(
                     spacing: 8,
                     runSpacing: 6,
                     children: [
                       ActionChip(
+                        avatar: const Icon(
+                          Icons.auto_fix_high_rounded,
+                          size: 17,
+                        ),
                         label: Text(t.clean),
                         onPressed: active
                             ? () => change(cleanScan(value.text))
                             : null,
                       ),
                       ActionChip(
+                        avatar: const Icon(Icons.undo_rounded, size: 17),
                         label: Text(t.undoClean),
                         onPressed: previous == null || saving
                             ? null
@@ -133,6 +153,7 @@ class _StudioState extends State<Studio> {
                               },
                       ),
                       ActionChip(
+                        avatar: const Icon(Icons.copy_rounded, size: 17),
                         label: Text(t.copyText),
                         onPressed: active ? () => export(false) : null,
                       ),
