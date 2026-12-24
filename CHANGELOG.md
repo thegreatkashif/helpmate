@@ -4,6 +4,13 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-23
+
+- Add Text studio with spacing cleanup, undo, word count, speech and free PDF export.
+- Create a per-user Windows x64 installer alongside the ZIP, with CI install and uninstall checks.
+- Introduce Helpmate launcher icons, store graphics and release checksums.
+- Publish an optional one-time support link on the website. Android 2.0 ships unsigned.
+
 ## [1.0.0] - 2026-12-20
 
 - First stable offline release for Android and Windows. Includes local document reading, speech controls and English and Hindi letter drafting.

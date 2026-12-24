@@ -140,5 +140,18 @@
   "playError": "Unable to verify Plus. Check the test account or restore your purchase.",
   "wordExport": "Save Word document",
   "testPlus": "Test Plus on Google Play",
-  "restorePlus": "Restore purchase"
+  "restorePlus": "Restore purchase",
+  "studio": "Text studio",
+  "studioHint": "Clean spacing, listen and export a PDF.",
+  "studioInfo": "Work on a copy. Save or copy before leaving. Text stays on this device unless you share it.",
+  "studioLabel": "Type or paste text",
+  "words": "Words",
+  "clean": "Clean spacing",
+  "undoClean": "Undo cleanup",
+  "copyText": "Copy text",
+  "pdfSave": "Save PDF",
+  "pdfDone": "PDF saved.",
+  "copiedText": "Text copied.",
+  "exportFailed": "Could not export. Try a shorter document or another folder.",
+  "openStudio": "Open copy in Text studio"
 }

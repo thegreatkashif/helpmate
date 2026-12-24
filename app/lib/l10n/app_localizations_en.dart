@@ -447,4 +447,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restorePlus => 'Restore purchase';
+
+  @override
+  String get studio => 'Text studio';
+
+  @override
+  String get studioHint => 'Clean spacing, listen and export a PDF.';
+
+  @override
+  String get studioInfo => 'Work on a copy. Save or copy before leaving. Text stays on this device unless you share it.';
+
+  @override
+  String get studioLabel => 'Type or paste text';
+
+  @override
+  String get words => 'Words';
+
+  @override
+  String get clean => 'Clean spacing';
+
+  @override
+  String get undoClean => 'Undo cleanup';
+
+  @override
+  String get copyText => 'Copy text';
+
+  @override
+  String get pdfSave => 'Save PDF';
+
+  @override
+  String get pdfDone => 'PDF saved.';
+
+  @override
+  String get copiedText => 'Text copied.';
+
+  @override
+  String get exportFailed => 'Could not export. Try a shorter document or another folder.';
+
+  @override
+  String get openStudio => 'Open copy in Text studio';
 }

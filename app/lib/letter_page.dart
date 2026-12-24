@@ -1,3 +1,4 @@
+import 'studio.dart';
 import 'word_export.dart';
 import 'play_test_store.dart';
 
@@ -284,6 +285,18 @@ class _LetterPageState extends State<LetterPage> {
                 onPressed: enabled ? save : null,
                 icon: const Icon(Icons.save_alt_outlined),
                 label: Text(t.letterSave),
+              ),
+              OutlinedButton.icon(
+                onPressed: enabled
+                    ? () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => Studio(initial: value.text),
+                        ),
+                      )
+                    : null,
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: Text(t.openStudio),
               ),
               if (PlayTestStore.enabled && PlayTestStore.receipt != null)
                 OutlinedButton(

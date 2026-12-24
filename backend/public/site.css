@@ -8,3 +8,4 @@ input,button{font:inherit;accent-color:#82f4cc}
 input[type=password],button{box-sizing:border-box;width:100%;padding:.8rem;border-radius:.8rem;margin:1rem 0}
 button{background:#82f4cc;color:#051920;font-weight:bold;cursor:pointer}
 :focus-visible{outline:3px solid #ffc784;outline-offset:4px}
+.support{display:inline-block;padding:1rem 1.4rem;border-radius:1rem;background:#82f4cc;color:#051920;text-decoration:none;font-weight:700}.support:hover{text-decoration:underline}

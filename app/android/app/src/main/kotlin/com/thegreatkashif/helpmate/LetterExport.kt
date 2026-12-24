@@ -20,9 +20,9 @@ internal class LetterExport(private val activity: Activity) {
             .setMethodCallHandler { call, result ->
                 val bytes = call.arguments as? ByteArray
                 when {
-                    call.method != "saveText" && call.method != "saveWord" -> result.notImplemented()
+                    call.method !in setOf("saveText", "saveWord", "savePdf") -> result.notImplemented()
                     pending != null -> result.error("busy", null, null)
-                    bytes == null || bytes.isEmpty() || bytes.size > MAX_BYTES ->
+                    bytes == null || bytes.isEmpty() || bytes.size > (if (call.method == "savePdf") 16 * 1024 * 1024 else MAX_BYTES) ->
                         result.error("invalid", null, null)
                     else -> {
                         pending = Pending(bytes, result)
@@ -30,9 +30,10 @@ internal class LetterExport(private val activity: Activity) {
                             activity.startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                                 addCategory(Intent.CATEGORY_OPENABLE)
                                 val word = call.method == "saveWord"
-                                type = if (word) "application/vnd.openxmlformats-officedocument.wordprocessingml.document" else "text/plain"
+                                val pdf = call.method == "savePdf"
+                                type = if (pdf) "application/pdf" else if (word) "application/vnd.openxmlformats-officedocument.wordprocessingml.document" else "text/plain"
                                 putExtra(Intent.EXTRA_LOCAL_ONLY, true)
-                                putExtra(Intent.EXTRA_TITLE, if (word) "helpmate-letter.docx" else "helpmate-letter.txt")
+                                putExtra(Intent.EXTRA_TITLE, if (pdf) "helpmate.pdf" else if (word) "helpmate-letter.docx" else "helpmate-letter.txt")
                             }, REQUEST_CODE)
                         } catch (_: Exception) {
                             pending = null
@@ -53,13 +54,18 @@ internal class LetterExport(private val activity: Activity) {
         } else if (uri?.scheme != "content") {
             export.result.error("destination", null, null)
         } else {
-            try {
+            Thread {
+              val ok = try {
                 val output = requireNotNull(activity.contentResolver.openOutputStream(uri, "wt"))
                 output.use { it.write(export.bytes) }
-                export.result.success(true)
-            } catch (_: Exception) {
-                export.result.error("write", null, null)
-            }
+                true
+              } catch (_: Exception) {
+                false
+              }
+              activity.runOnUiThread {
+                if (ok) export.result.success(true) else export.result.error("write", null, null)
+              }
+            }.start()
         }
         return true
     }

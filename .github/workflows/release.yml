@@ -28,7 +28,7 @@ jobs:
         run: |
           set -eu
           variant=unsigned
-          if [[ -n "$KEYSTORE_BASE64" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" && -n "$STORE_PASSWORD" ]]; then
+          if [[ "$GITHUB_REF_NAME" != v2.0.0 && -n "$KEYSTORE_BASE64" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" && -n "$STORE_PASSWORD" ]]; then
             export STORE_FILE="$RUNNER_TEMP/upload.jks"
             trap 'rm -f "$STORE_FILE"' EXIT
             printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$STORE_FILE"
@@ -67,11 +67,18 @@ jobs:
             if (!(Test-Path "$folder/$file")) { throw "Missing $file" }
           }
           Compress-Archive -Path "$folder/*" -DestinationPath "Helpmate-Windows.zip"
+      - name: Build and test per-user installer
+        working-directory: app
+        run: |
+          ./windows/package.ps1
+          Copy-Item build/installer/*.exe .
       - uses: actions/upload-artifact@v4
         with:
           name: windows-artifacts
           if-no-files-found: error
-          path: app/Helpmate-Windows.zip
+          path: |
+            app/Helpmate-Windows.zip
+            app/Helpmate-Setup-*.exe
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -91,6 +98,8 @@ jobs:
           path: artifacts
       - run: |
           mv artifacts/Helpmate-Windows.zip "artifacts/Helpmate-Windows-$GITHUB_REF_NAME.zip"
+          (cd artifacts && sha256sum * > ../SHA256SUMS.txt)
+          mv SHA256SUMS.txt artifacts/
           flags=()
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" artifacts/* --verify-tag --generate-notes "${flags[@]}"

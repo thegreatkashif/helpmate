@@ -2,9 +2,23 @@
 
 A free offline helper for documents, voice and writing. Built with Flutter for Android and Windows.
 
-**[Get Helpmate 1.0 for Android and Windows](https://github.com/thegreatkashif/helpmate/releases/tag/v1.0.0)** · The first stable offline release. Public checkout is disabled.
+**[Helpmate 2.0 release files](https://github.com/thegreatkashif/helpmate/releases/tag/v2.0.0)** · Windows x64 installer and portable ZIP. The Android bundle is unsigned and cannot be installed directly.
 
 [Privacy, terms and device account deletion](https://helpmate-accounts-k19.netlify.app/) · [Testing and Play release guide](docs/launch.md)
+
+## Text studio
+
+Paste a draft or open a copy from **Explain a paper** or **Write**. Check the word count, clean up extra spaces, undo cleanup, listen with a local voice, copy the result or save an A4 PDF. Review spacing changes in tables. Save before leaving. The editor keeps no history after closing.
+
+Simple ASCII text exports as selectable text. For Hindi, other scripts and long unbroken lines, Helpmate renders pages using system fonts. Those PDFs are image-based. Keep a text copy for searching and screen readers. Use a local folder to keep exports on your device.
+
+## Install on Windows
+
+Download the Setup executable or extract the full ZIP before running helpmate.exe. The installer uses your user profile and adds a Start menu shortcut. Both packages are unsigned. Compare the file hash with SHA256SUMS.txt in the release. If your computer restricts unsigned software, contact your administrator.
+
+## Support the project
+
+[Support development with a one-time US$5 payment](https://helpmate-accounts-k19.netlify.app/support). This is optional and grants no extra features. Bug reports, translations and feedback are also welcome.
 
 ## Voice and privacy
 

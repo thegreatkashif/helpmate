@@ -1,6 +1,6 @@
 # Android launch runbook
 
-1.0 is the first stable offline release. The default build has no checkout. A GitHub release is separate from Play distribution.
+2.0 ships as an unsigned Android bundle and Windows x64 installer and ZIP. The default build has no checkout. A GitHub release is separate from Play distribution.
 
 ## Build and monitor
 
@@ -16,7 +16,7 @@ The daily job duplicates aggregates in counts-backup. Recover a missing aggregat
 
 1. Configure a Play Console app for com.thegreatkashif.helpmate, a payments profile, internal testers and license testers. Choose a Plus subscription with one base plan and no introductory offers for this test. Restrict the track to testers using Play test cards.
 2. Only in staging Netlify Functions, set PLAY_TEST_ENABLED=true, PLAY_PLUS_PRODUCT and PLAY_SERVICE_JSON. Use a dedicated, least-privilege Android Publisher service account. Never pass this credential to Flutter or store it in a repository. Use the same public product ID in the build. Redeploy after setting environment variables.
-3. Configure an upload key using STORE_FILE, STORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD in a protected build environment. Use Play App Signing. The GitHub release workflow accepts KEYSTORE_BASE64 instead of STORE_FILE. Keep a secure independent copy of the upload key. Never submit the debug-signed APK.
+3. Configure an upload key using STORE_FILE, STORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD in a protected build environment. Use Play App Signing. The v2.0.0 tag explicitly skips signing. For future tags the GitHub release workflow accepts KEYSTORE_BASE64 instead of STORE_FILE. Keep a secure independent copy of the upload key. Never submit the debug-signed APK.
 4. Build a signed internal bundle from app/ with flutter build appbundle --release --dart-define=HELPMATE_STAGING=true --dart-define=PLAY_PLUS_PRODUCT="$PLAY_PLUS_PRODUCT". Assign a unique increasing build number. Verify the AAB signature with jarsigner before upload.
 5. Install via Play. Create a staging account, then open Plans. Verify the product and renewal terms on Google's checkout sheet. Only use a license tester payment method. Cancel once, test pending and declined purchases, purchase, restore, export a Word letter and test expiry, grace, refund and account mismatch. The server checks a Google test purchase and matching account before acknowledgement and again at export. Restore after restarting. No card information goes to Helpmate.
 
@@ -33,3 +33,8 @@ Confirm business identity, private contact channel, processing basis, hosting re
 Read documents, listen to text and draft letters in English or Hindi.
 
 Open a document, check the extracted text and find important lines. Draft a leave request, complaint or formal letter, edit it and save a text copy. The core works without signing up. Speech requires installed voices and supported recognition services. Optional local model downloads need internet access. Verify extracted text against the original.
+
+
+## Listing assets
+
+Use [the 512 px icon](store/icon.png) and [1024 × 500 feature graphic](store/feature.png). Capture current device screenshots with fictional data and check the final signed bundle in Play Console. The optional website support link is independent of app entitlements and must stay outside the app.
