@@ -14,7 +14,33 @@ Simple ASCII text exports as selectable text. For Hindi, other scripts and long 
 
 ## Install on Windows
 
-Download the Setup executable or extract the full ZIP before running helpmate.exe. The installer uses your user profile and adds a Start menu shortcut. Both packages are unsigned. Compare the file hash with SHA256SUMS.txt in the release. If your computer restricts unsigned software, contact your administrator.
+From the [v2.0.1 release assets](https://github.com/thegreatkashif/helpmate/releases/expanded_assets/v2.0.1), download either `Helpmate-Setup-2.0.1-x64.exe` (per-user installer with a Start menu shortcut) or `Helpmate-Windows-v2.0.1.zip` (portable version), plus `SHA256SUMS.txt`. Before opening either package, run the matching command in PowerShell from your download folder:
+
+```powershell
+Get-FileHash .\Helpmate-Setup-2.0.1-x64.exe -Algorithm SHA256
+Get-FileHash .\Helpmate-Windows-v2.0.1.zip -Algorithm SHA256
+```
+
+Only run the command for the package you downloaded. Compare its full hash with the matching filename in `SHA256SUMS.txt`. If it differs, stop and download again from the release. Both packages are unsigned; a matching hash checks download integrity, not a publisher signature. If your computer restricts unsigned software, contact your administrator. Extract the entire portable ZIP before launching `helpmate.exe`; keep all accompanying files together.
+
+**Android:** v2.0.1 provides `helpmate-unsigned.aab`, a developer bundle, not an installable APK. For local development, see the [Android launch runbook](docs/launch.md) for the debug APK build command. For Play distribution, follow its separately documented signing guidance. Do not attempt to install the unsigned AAB directly.
+
+## Quick offline acceptance test
+
+Run these checks on an installed build after disconnecting Wi-Fi, cellular data or Ethernet. Select English to match the labels below. Do not create an account or download a model for these basic checks.
+
+1. Open **Explain a paper**, select **Try a sample**, and then **Show highlights**. The fictional library notice says the card expires on 30 June, asks for an ID by 25 June, and lists a ₹50 renewal fee. Compare highlighted information with the original; verify dates and amounts rather than treating every highlight as complete or correct.
+2. Open **Write**, choose a leave application, enter fictional details, select **Create draft**, edit the draft and use **Save as text (.txt)**. Open the exported file locally and verify that it contains the edits.
+3. Open **Text studio**, paste the two lines below, and check that the word count is five. Select **Clean spacing**; repeated spaces should become single spaces while keeping the line break. Select **Undo cleanup** and verify that the original double spaces return. Clean again, select **Save PDF**, and open the exported PDF offline. Check that the two lines and amount are intact.
+
+   ```text
+   Library  renewal
+   Fee:  INR 50.
+   ```
+
+4. Try **Read aloud** only with an installed compatible local voice. If none is available or speech needs network access, record the voice check as blocked, not passed.
+
+If a check fails, [report an issue](https://github.com/thegreatkashif/helpmate/issues) with the app version, OS, steps, expected and actual results, and whether the device was offline. Include only fictional or redacted examples. This checklist is a suggested physical-device test, not a claim that every device has passed.
 
 ## Support the project
 
