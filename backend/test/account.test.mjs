@@ -49,3 +49,37 @@ test('rejects invalid requests before storage',async()=>{
   assert.equal(await call('PUT',owner,null,{},'unexpected'),413);
   assert.equal(rows.size,0);
 });
+
+// A body stream can yield empty chunks before delivering actual data. The
+// optional registration service must never accept a nonempty body.
+test('rejects payload after an empty stream chunk before storage',async()=>{
+  const calls = [];
+  const request = new Request('https://example.org/account',{
+    method:'PUT',
+    headers:{Authorization:'Bearer '+owner},
+    body:new ReadableStream({start(controller){
+      controller.enqueue(new Uint8Array(0));
+      controller.enqueue(new TextEncoder().encode('unexpected'));
+      controller.close();
+    }}),
+    duplex:'half',
+  });
+  const response = await handle(request,()=>{calls.push('store');return db;});
+  assert.equal(response.status,413);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.deepEqual(calls,[]);
+});
+
+test('accepts a truly empty stream without retaining its reader lock',async()=>{
+  const stream = new ReadableStream({start(controller){
+    controller.enqueue(new Uint8Array(0));
+    controller.close();
+  }});
+  const request = new Request('https://example.org/account',{
+    method:'PUT',headers:{Authorization:'Bearer '+owner},body:stream,duplex:'half',
+  });
+  const response = await handle(request,()=>db);
+  assert.equal(response.status,204);
+  assert.equal(request.body.locked,false);
+  await call('DELETE',owner);
+});

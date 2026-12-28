@@ -18,7 +18,18 @@ export async function handle(request, openStore) {
   if (headers.has('origin') && headers.get('origin') !== url.origin) return reply(403);
   if (!['PUT', 'POST', 'DELETE'].includes(method)) return reply(405);
   if (Number(headers.get('content-length') ?? 0) !== 0 || headers.has('transfer-encoding')) return reply(413);
-  if (request.body && (await request.body.getReader().read()).value?.length) return reply(413);
+  if (request.body) {
+    const reader = request.body.getReader();
+    try {
+      while (true) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        if (value?.length) return reply(413);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
   const token = /^Bearer ([a-f0-9]{64})$/.exec(headers.get('authorization') ?? '')?.[1];
   if (!token) return reply(401);
   const mode = headers.get('x-activity');
