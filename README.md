@@ -10,6 +10,8 @@ A free offline helper for documents, voice and writing. Built with Flutter for A
 
 Paste a draft or open a copy from **Explain a paper** or **Write**. Check the word count, clean up extra spaces, undo cleanup, listen with a local voice, copy the result or save an A4 PDF. Review spacing changes in tables. Save before leaving. The editor keeps no history after closing.
 
+In development builds with **Find & replace**, enter the exact text and its replacement to see how many occurrences will change. Leave the replacement empty to remove them. **Undo change** restores the text before the last automated edit. The feature works offline and keeps the existing 16,000-character limit.
+
 Simple ASCII text exports as selectable text. For Hindi, other scripts and long unbroken lines, Helpmate renders pages using system fonts. Those PDFs are image-based. Keep a text copy for searching and screen readers. Use a local folder to keep exports on your device.
 
 ## Install on Windows

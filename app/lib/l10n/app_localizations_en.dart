@@ -452,7 +452,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studio => 'Text studio';
 
   @override
-  String get studioHint => 'Clean spacing, listen and export a PDF.';
+  String get studioHint => 'Clean spacing, find and replace, listen and export a PDF.';
 
   @override
   String get studioInfo => 'Work on a copy. Save or copy before leaving. Text stays on this device unless you share it.';
@@ -467,7 +467,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clean => 'Clean spacing';
 
   @override
-  String get undoClean => 'Undo cleanup';
+  String get undoClean => 'Undo change';
+
+  @override
+  String get studioFindReplace => 'Find & replace';
+
+  @override
+  String get studioFind => 'Find exact text';
+
+  @override
+  String get studioReplace => 'Replace with (blank to remove)';
+
+  @override
+  String studioMatches(int count) {
+    return 'Matches: $count';
+  }
+
+  @override
+  String get studioReplaceLimit => 'This change would exceed 16,000 characters.';
+
+  @override
+  String get studioApplyReplace => 'Replace all';
 
   @override
   String get copyText => 'Copy text';
