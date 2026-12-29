@@ -1,9 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'document.dart' show maxCharacters;
 import 'l10n/app_localizations.dart';
 import 'pdf_export.dart';
 import 'speech_page.dart';
+import 'studio_edit.dart';
 import 'theme.dart';
 
 String cleanScan(String text) => text
@@ -38,6 +40,69 @@ class _StudioState extends State<Studio> {
       previous = editor.text;
       editor.text = text;
     });
+  }
+
+  Future<void> findReplace() async {
+    final source = editor.text;
+    final t = AppLocalizations.of(context)!;
+    var needle = '', replacement = '';
+    final updated = await showDialog<String>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final preview = StudioReplacement(source, needle, replacement);
+          return AlertDialog(
+            scrollable: true,
+            title: Text(t.studioFindReplace),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                TextField(
+                  autofocus: true,
+                  maxLength: maxCharacters,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(labelText: t.studioFind),
+                  onChanged: (value) => setDialogState(() => needle = value),
+                ),
+                TextField(
+                  maxLength: maxCharacters,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(labelText: t.studioReplace),
+                  onChanged: (value) =>
+                      setDialogState(() => replacement = value),
+                ),
+                Semantics(
+                  liveRegion: true,
+                  child: Text(t.studioMatches(preview.matches)),
+                ),
+                if (!preview.fits)
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(t.studioReplaceLimit),
+                  ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(t.cancel),
+              ),
+              FilledButton(
+                onPressed: preview.matches > 0 && preview.fits
+                    ? () => Navigator.pop(context, preview.apply())
+                    : null,
+                child: Text(t.studioApplyReplace),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (mounted && updated != null) change(updated);
   }
 
   Future<void> export(bool pdf) async {
@@ -95,7 +160,7 @@ class _StudioState extends State<Studio> {
           TextField(
             controller: editor,
             readOnly: saving,
-            maxLength: 16000,
+            maxLength: maxCharacters,
             style: const TextStyle(fontSize: 18, height: 1.55),
             minLines: 6,
             maxLines: 12,
@@ -138,6 +203,13 @@ class _StudioState extends State<Studio> {
                         label: Text(t.clean),
                         onPressed: active
                             ? () => change(cleanScan(value.text))
+                            : null,
+                      ),
+                      ActionChip(
+                        avatar: const Icon(Icons.find_replace, size: 17),
+                        label: Text(t.studioFindReplace),
+                        onPressed: !saving && value.text.isNotEmpty
+                            ? findReplace
                             : null,
                       ),
                       ActionChip(

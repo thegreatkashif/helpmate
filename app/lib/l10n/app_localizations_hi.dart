@@ -452,7 +452,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studio => 'टेक्स्ट स्टूडियो';
 
   @override
-  String get studioHint => 'खाली जगह सुधारें, सुनें और PDF बनाएँ।';
+  String get studioHint => 'खाली जगह सुधारें, खोजें और बदलें, सुनें और PDF बनाएँ।';
 
   @override
   String get studioInfo => 'कॉपी में बदलाव करें। बाहर जाने से पहले सहेजें या कॉपी करें। साझा करने तक पाठ डिवाइस पर ही रहता है।';
@@ -468,6 +468,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get undoClean => 'बदलाव वापस लें';
+
+  @override
+  String get studioFindReplace => 'खोजें और बदलें';
+
+  @override
+  String get studioFind => 'ठीक यही पाठ खोजें';
+
+  @override
+  String get studioReplace => 'इससे बदलें (हटाने के लिए खाली छोड़ें)';
+
+  @override
+  String studioMatches(int count) {
+    return 'मिले: $count';
+  }
+
+  @override
+  String get studioReplaceLimit => 'यह बदलाव 16,000 अक्षरों की सीमा पार कर देगा।';
+
+  @override
+  String get studioApplyReplace => 'सभी बदलें';
 
   @override
   String get copyText => 'टेक्स्ट कॉपी करें';

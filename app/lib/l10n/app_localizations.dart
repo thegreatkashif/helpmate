@@ -953,7 +953,7 @@ abstract class AppLocalizations {
   /// No description provided for @studioHint.
   ///
   /// In en, this message translates to:
-  /// **'Clean spacing, listen and export a PDF.'**
+  /// **'Clean spacing, find and replace, listen and export a PDF.'**
   String get studioHint;
 
   /// No description provided for @studioInfo.
@@ -983,8 +983,44 @@ abstract class AppLocalizations {
   /// No description provided for @undoClean.
   ///
   /// In en, this message translates to:
-  /// **'Undo cleanup'**
+  /// **'Undo change'**
   String get undoClean;
+
+  /// No description provided for @studioFindReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Find & replace'**
+  String get studioFindReplace;
+
+  /// No description provided for @studioFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find exact text'**
+  String get studioFind;
+
+  /// No description provided for @studioReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace with (blank to remove)'**
+  String get studioReplace;
+
+  /// No description provided for @studioMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches: {count}'**
+  String studioMatches(int count);
+
+  /// No description provided for @studioReplaceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'This change would exceed 16,000 characters.'**
+  String get studioReplaceLimit;
+
+  /// No description provided for @studioApplyReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all'**
+  String get studioApplyReplace;
 
   /// No description provided for @copyText.
   ///

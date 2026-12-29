@@ -4,6 +4,8 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic 
 
 ## [Unreleased]
 
+- Add offline Text studio find and replace with literal matching, a live match count, size-limit protection and one-step undo in English and Hindi.
+
 ## [2.0.1] - 2026-12-24
 
 - Return directly to the home screen in your preferred language after initial setup.
