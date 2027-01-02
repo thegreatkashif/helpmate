@@ -2,8 +2,13 @@ import {getStore} from '@netlify/blobs';
 
 export const config={schedule:'0 1 * * *'};
 export default async function counts(){
- const db=getStore('registrations');
- const now=Date.now();
+ return aggregateCounts(getStore,Date.now());
+}
+
+export async function aggregateCounts(openStore,now){
+ const db=openStore('registrations');
+ const date=new Date(now).toISOString().slice(0,10);
+ const today=Date.parse(date);
  const result={registered:0,reporting:0,active7:0,active30:0};
  for await (const page of db.list({paginate:true})){
    for(let i=0;i<page.blobs.length;i+=10){
@@ -11,16 +16,21 @@ export default async function counts(){
        const row=await db.get(key,{type:'json'});
        if(!row)return;
        result.registered++;
-       if(!row.active)return;
+       // The account service stores only UTC calendar dates. Ignore invalid
+       // records (including Date.parse rollovers) and future dates.
+       const active=row.active;
+       if(typeof active!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(active))return;
+       const timestamp=Date.parse(active);
+       if(!Number.isFinite(timestamp)||timestamp>today||
+          new Date(timestamp).toISOString().slice(0,10)!==active)return;
        result.reporting++;
-       const age=(now-Date.parse(row.active))/86400000;
+       const age=(today-timestamp)/86400000;
        if(age<7)result.active7++;
        if(age<30)result.active30++;
      }));
    }
  }
- const date=new Date(now).toISOString().slice(0,10);
- await getStore("counts-backup").setJSON(date,result);
- await getStore('daily-counts').setJSON(date,result);
+ await openStore("counts-backup").setJSON(date,result);
+ await openStore('daily-counts').setJSON(date,result);
  console.log(JSON.stringify(result));
 }
